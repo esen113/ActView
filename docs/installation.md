@@ -140,5 +140,6 @@ The repository includes schema files and indexes needed for tool navigation.
 Download questions, graph snapshots and model weights separately.
 
 - The Freebase resources in `tot/ontology/` derive from [Freebase](https://developers.google.com/freebase), a knowledge base developed by Metaweb and Google with community contributions. The structured data is available under [CC BY 2.5](https://creativecommons.org/licenses/by/2.5/). ActView extracts and organizes identifiers, types and property declarations for navigation.
-- The KQA Pro catalog and [example recording](assets/kqapro-example.json) adapt [KQA Pro](https://github.com/shijx12/KQAPro_Baselines) by Shulin Cao et al. They retain the [CC BY-SA 4.0 license](https://creativecommons.org/licenses/by-sa/4.0/). ActView groups fields into categories and records selected actions and observations.
+- The [browser recording](assets/cwq-example.json) pairs one [ComplexWebQuestions](https://github.com/alontalmor/WebAsKB) development question by Alon Talmor and Jonathan Berant with selected Freebase evidence and ActView actions.
+- The KQA Pro catalog and [terminal recording](assets/kqapro-example.json) adapt [KQA Pro](https://github.com/shijx12/KQAPro_Baselines) by Shulin Cao et al. They retain the [CC BY-SA 4.0 license](https://creativecommons.org/licenses/by-sa/4.0/). ActView groups fields into categories and records selected actions and observations.
 - See the [benchmark instructions](synthesis.md#benchmark-inputs) for the other original releases. Consult each distribution's terms before reuse.

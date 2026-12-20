@@ -12,11 +12,11 @@ ActView lets a language model choose which graph relations to inspect while the 
 
 **[Step through a real query →](https://esen113.github.io/ActView/#demo)**
 
-The agent starts with 16,960 entities. Watch it uncover a website field, identify
-a film and check its running time. Switch between the steps and the graph to see
-which facts each tool call reveals.
+Which of Walid Berrazeg’s hobbies was also one of Salvador Dalí’s art forms?
+Compare the two sets from a recorded CWQ development question, then watch
+`Intersect` find the one Freebase entity they share.
 
-[![Animated replay of a KQA Pro validation question with actions, disclosed facts and the final comparison.](docs/assets/actview-demo.gif)](https://esen113.github.io/ActView/#demo)
+[![Replay of a CWQ query showing how the agent finds and intersects two sets.](docs/assets/actview-demo.gif)](https://esen113.github.io/ActView/#demo)
 
 ## News
 
@@ -41,7 +41,7 @@ GrailQA uses benchmark-provided entity and class anchors. [Reproduction and scor
 
 ## Quick start
 
-### Replay a validation run
+### Replay a KQA Pro validation run in the terminal
 
 With Git, Bash and Python 3, run the interactive recording without a model or GPU.
 

@@ -1,0 +1,221 @@
+{
+  "source": "ComplexWebQuestions dev by Alon Talmor and Jonathan Berant (https://github.com/alontalmor/WebAsKB)",
+  "graph": "Freebase (https://creativecommons.org/licenses/by/2.5/)",
+  "adaptation": "Recorded actions and selected tool evidence. Set members are shown by Freebase ID and label. Explanations are for readers.",
+  "qid": "WebQTrn-243_2b37d8202380ac0219fe3057efe4693d",
+  "question": "What artistic pursuit did Salvador Dali share as a hobby with Walid Berrazeg?",
+  "events": [
+    {
+      "action": {
+        "name": "RetrieveNode",
+        "args": {
+          "keyword": "m.011xcz45"
+        }
+      },
+      "label": "Walid Berrazeg",
+      "explanation": "Start with Walid Berrazeg. The tool groups his 23 relations into categories. Which one might contain his hobbies?",
+      "stage": "Category preview",
+      "result": {
+        "id": "S0",
+        "members": {
+          "m.011xcz45": "Walid BERRAZEG"
+        }
+      },
+      "evidence": [
+        "Relations: 23 unique IDs | public entries=0"
+      ],
+      "options": {
+        "People, society and institutions": "11 entries",
+        "Sports, events and everyday activities": "2 entries"
+      }
+    },
+    {
+      "action": {
+        "name": "Expand",
+        "args": {
+          "from_set": "S0",
+          "category_labels": [
+            "Sports, events and everyday activities"
+          ]
+        }
+      },
+      "label": "Hobby relation",
+      "explanation": "Opening the activities category reveals “People with this hobby”. Following it backwards will take us from a person to their hobbies.",
+      "stage": "Relation preview",
+      "options": {
+        "People with this hobby": "interests.hobby.people_with_this_hobby (reverse)",
+        "Hobbies": "interests.hobbyist.hobbies (forward)"
+      }
+    },
+    {
+      "action": {
+        "name": "ReverseHop",
+        "args": {
+          "from_set": "S0",
+          "rel": "interests.hobby.people_with_this_hobby",
+          "k": 1
+        }
+      },
+      "label": "Hobbies",
+      "explanation": "The agent follows the relation in reverse. The tool stores all three hobbies in S1 so we can compare them later.",
+      "result": {
+        "id": "S1",
+        "members": {
+          "m.0155w": "Blues",
+          "m.03_d0": "Jazz",
+          "m.05wkw": "Photography"
+        }
+      }
+    },
+    {
+      "action": {
+        "name": "RetrieveNode",
+        "args": {
+          "keyword": "m.09_xn"
+        }
+      },
+      "label": "Salvador Dalí",
+      "explanation": "Now look up Salvador Dalí. His record has 101 relations. The agent can explore the arts category while the tool keeps S1.",
+      "stage": "Category preview",
+      "result": {
+        "id": "S2",
+        "members": {
+          "m.09_xn": "Salvador Domingo Felipe Jacinto Dalí i Domènech"
+        }
+      },
+      "evidence": [
+        "Relations: 101 unique IDs | public entries=0"
+      ],
+      "options": {
+        "Arts, media and language": "39 entries",
+        "People, society and institutions": "26 entries"
+      }
+    },
+    {
+      "action": {
+        "name": "Expand",
+        "args": {
+          "from_set": "S2",
+          "category_labels": [
+            "Arts, media and language"
+          ]
+        }
+      },
+      "label": "Arts category",
+      "explanation": "The agent opens “Arts, media and language”. Of the categories it reveals, visual arts looks most promising.",
+      "stage": "Category preview",
+      "options": {
+        "Music, recordings and instruments": "4 entries",
+        "Visual arts, theater and performance": "6 entries"
+      }
+    },
+    {
+      "action": {
+        "name": "Expand",
+        "args": {
+          "from_set": "S2",
+          "category_labels": [
+            "Visual arts, theater and performance"
+          ]
+        }
+      },
+      "label": "Art Forms field",
+      "explanation": "The visual arts category reveals “Art Forms”. This relation leads to the kinds of art Dalí made. “Artworks” would lead to individual works.",
+      "stage": "Relation preview",
+      "evidence": [
+        "Relations: 6 new/updated"
+      ],
+      "options": {
+        "Art Forms": "visual_art.visual_artist.art_forms (forward)",
+        "Artworks": "visual_art.visual_artist.artworks (forward)"
+      }
+    },
+    {
+      "action": {
+        "name": "ForwardHop",
+        "args": {
+          "from_set": "S2",
+          "rel": "visual_art.visual_artist.art_forms",
+          "k": 1
+        }
+      },
+      "label": "Art forms",
+      "explanation": "Following “Art Forms” gives four results in S3. Can you spot the one that also appears among Berrazeg’s hobbies?",
+      "result": {
+        "id": "S3",
+        "members": {
+          "m.02csf": "Drawing",
+          "m.05qdh": "Painting",
+          "m.05wkw": "Photography",
+          "m.06msq": "Sculpture"
+        }
+      }
+    },
+    {
+      "action": {
+        "name": "Intersect",
+        "args": {
+          "sets": [
+            "S1",
+            "S3"
+          ]
+        }
+      },
+      "label": "Intersection",
+      "explanation": "The tool keeps only the IDs that occur in both sets. Photography appears in each under the same Freebase ID, so just one result remains.",
+      "result": {
+        "id": "S4",
+        "members": {
+          "m.05wkw": "Photography"
+        }
+      }
+    },
+    {
+      "action": {
+        "name": "Diff",
+        "args": {
+          "sets": [
+            "S4",
+            "S2"
+          ]
+        }
+      },
+      "label": "Exclude Dalí",
+      "explanation": "The agent excludes Dalí himself from the result. The set still contains one item, Photography.",
+      "result": {
+        "id": "S5",
+        "members": {
+          "m.05wkw": "Photography"
+        }
+      }
+    },
+    {
+      "action": {
+        "name": "NodeFeature",
+        "args": {
+          "from_set": "S5",
+          "attr": "name"
+        }
+      },
+      "label": "Read name",
+      "explanation": "The agent reads the name of the remaining entity. This is the label it will submit as the answer.",
+      "evidence": [
+        "NodeFeature results:",
+        "S5.type.object.name → Photography"
+      ]
+    },
+    {
+      "action": {
+        "name": "Finish",
+        "args": {
+          "final answer": "Photography"
+        }
+      },
+      "label": "Answer",
+      "explanation": "The agent submits Photography. It is both an art form associated with Dalí and a hobby listed for Berrazeg.",
+      "evidence": [
+        "Finish: Photography"
+      ]
+    }
+  ]
+}

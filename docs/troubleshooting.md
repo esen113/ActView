@@ -4,7 +4,7 @@
 
 | Symptom | Check | Next action |
 | --- | --- | --- |
-| Browser replay stalls | Open [the trace](assets/kqapro-example.json) | Use the [hosted demo](https://esen113.github.io/ActView/#demo) or serve `docs/` over HTTP. Local `file://` access may block JSON requests. |
+| Browser replay stalls | Open [the trace](assets/cwq-example.json) | Use the [hosted demo](https://esen113.github.io/ActView/#demo) or serve `docs/` over HTTP. Local `file://` access may block JSON requests. |
 | `./actview demo` works but `--mini` reports a missing package | Run `which python3` | Activate the [CPU environment](installation.md#tiny-graph-on-cpu) in the same shell. |
 | Edited graph fails at `Expand` | Inspect the categories printed after `Filter` | The sample policy expects the original schema. Start by changing the director's name on a copy, keeping the field and relation keys. |
 | Missing benchmark files | Run `./actview check KQAPro --stage eval` | Verify [paths and filenames](evaluation.md). KQA Pro needs the extracted KB and validation file. |

@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f8f7f1">
 <title>ActView · Knowledge graph agents</title>
-<meta name="description" content="Explore a real nine-action ActView trace and see how an agent uncovers just enough evidence to query a knowledge graph.">
+<meta name="description" content="Follow a recorded ComplexWebQuestions query as ActView discovers two sets and finds the one item they share.">
 <meta property="og:image" content="https://esen113.github.io/ActView/assets/actview-demo.gif">
-<link rel="stylesheet" href="assets/site.css">
-<script defer src="assets/replay.js"></script>
+<link rel="stylesheet" href="assets/site.css?v=cwq1">
+<script defer src="assets/replay.js?v=cwq1"></script>
 </head>
 <body>
 <header>
@@ -26,25 +26,18 @@
     <div class="links"><a class="primary" href="#demo">Explore the demo ↓</a><a href="#paper">Abstract &amp; citation</a><a href="https://github.com/esen113/ActView#pretrained-models">Models ↗</a></div>
   </section>
   <section id="demo" aria-labelledby="demo-title">
-    <div class="section-title"><h2 id="demo-title">Inside one query</h2><span class="eyebrow">KQA Pro · recorded run</span></div>
-    <p>Step through the evidence a real agent received. The browser replays selected tool responses from one validation question. No model runs in the browser.</p>
+    <div class="section-title"><h2 id="demo-title">Two sets, one match</h2><span class="eyebrow">CWQ dev · recorded run</span></div>
+    <p>Follow the agent as it looks up two people in Freebase. Compare their results, then use <strong>Intersect</strong> to find what they share.</p>
     <div class="player" id="player">
       <div class="question"><div class="eyebrow">Question</div><div id="question">Loading the recorded question…</div></div>
       <div class="workspace" hidden>
         <div class="map">
-          <div class="map-top"><div class="modes"><button id="steps" aria-pressed="true">Steps</button><button id="facts" aria-pressed="false">Graph</button></div><label><input type="checkbox" id="reveal"> Preview all</label></div>
-          <div id="graph" aria-label="Steps in execution order"></div>
-          <div id="facts-view" hidden>
-            <svg viewBox="0 0 478 272" aria-label="Selected graph facts from the recording" role="img">
-              <g data-at="3"><path d="M239 63V106"/><text x="239" y="88">official website</text></g>
-              <g data-at="5"><path d="M198 156V183H107V212"/><text x="107" y="187">instance of</text></g>
-              <g data-at="4"><path d="M280 156V183H371V212"/><text x="371" y="187">duration</text></g>
-              <g data-at="1"><rect x="51" y="13" width="376" height="49" rx="12"/><text id="url-value" x="239" y="43"></text></g>
-              <g data-at="4"><rect x="97" y="106" width="284" height="50" rx="25"/><text id="film-value" x="239" y="137"></text></g>
-              <g data-at="5"><rect x="12" y="212" width="190" height="49" rx="12"/><text id="type-value" x="107" y="242"></text></g>
-              <g data-at="7"><rect x="276" y="212" width="190" height="49" rx="12"/><text id="duration-value" x="371" y="242"></text></g>
-            </svg>
-            <div class="graph-hint">Selected facts · URL given in the question</div>
+          <div class="map-top"><div class="modes"><button id="facts" aria-pressed="true">Graph</button><button id="steps" aria-pressed="false">Steps</button></div><label><input type="checkbox" id="reveal"> Preview all</label></div>
+          <div id="graph" aria-label="Steps in execution order" hidden></div>
+          <div id="facts-view">
+            <div id="branches"></div>
+            <div class="merge" aria-hidden="true">∩</div>
+            <button id="shared" type="button"></button>
           </div>
           <div class="key"><span>Revealed</span><span>Current</span><span>Later</span></div>
         </div>
@@ -62,9 +55,9 @@
         <button id="prev" title="Left arrow" aria-label="Previous step">← <span>Previous</span></button>
         <button id="next" class="primary" title="Right arrow">Next →</button>
       </div>
-      <noscript>Use <a href="assets/kqapro-example.json">the JSON trace</a> or run <code>./actview demo</code> in the repository.</noscript>
+      <noscript>Read the <a href="assets/cwq-example.json">CWQ trace</a> or enable JavaScript for interactive playback.</noscript>
     </div>
-    <div class="note">Graph shows facts revealed so far. Preview all lets readers see ahead. The agent only receives evidence as it acts. <a href="assets/kqapro-example.json">View trace ↗</a></div>
+    <div class="note">The graph tracks both sets across steps. Evidence shows an excerpt from the current tool response. Preview all lets you see ahead. <a id="trace" href="assets/cwq-example.json">View trace ↗</a></div>
     <div class="mini"><div><h3>Try a live graph on your CPU</h3><p>Change a film credit and watch the same tool calls return a new answer.</p></div><a href="https://github.com/esen113/ActView#quick-start"><code>./actview demo --mini</code> ↗</a></div>
   </section>
   <section id="paper">
@@ -87,6 +80,6 @@
     </div>
   </section>
 </main>
-<footer>ActView · Yifeng Chen · AAAI 2027<br>Trace adapted from <a href="https://github.com/shijx12/KQAPro_Baselines">KQA Pro</a> by Shulin Cao et al. under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Selected actions and observations are abbreviated for display.</footer>
+<footer>ActView · Yifeng Chen · AAAI 2027<br>Question from <a href="https://github.com/alontalmor/WebAsKB">ComplexWebQuestions</a> by Alon Talmor and Jonathan Berant. Graph evidence adapted from <a href="https://developers.google.com/freebase">Freebase</a> under <a href="https://creativecommons.org/licenses/by/2.5/">CC BY 2.5</a>.</footer>
 </body>
 </html>
