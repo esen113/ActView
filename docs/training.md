@@ -1,52 +1,49 @@
-# Train a Qwen3-8B adapter
+# Train an ActView adapter
 
-Run this step after [synthesis and chat conversion](synthesis.md) in the
-same shell. For a new session, load the [shared configuration](installation.md#shared-configuration)
-and set `ACTVIEW_RUN` to the directory containing `train.action_only.chat.jsonl`.
+[Install the environment](installation.md) and use a CUDA GPU. Each run creates
+a fresh LoRA on [Qwen3-8B](https://huggingface.co/Qwen/Qwen3-8B). The training objective
+covers only the assistant's next-action tokens. The user input contains the evidence
+available at decision time. The chat template enables thinking and the exporter
+omits separate Thought targets.
 
-The training objective covers the target action tokens. The input contains
-the evidence the agent saw before that action. The converter uses the
-thinking-enabled chat template and skips standalone thought targets.
+## Train on locally generated examples
 
-## Four-GPU training
-
-This recipe initializes a fresh rank-96 LoRA on the 4-bit base model.
-Training uses one epoch, a per-GPU batch size of one, and twelve gradient
-accumulation steps.
+After [synthesis](synthesis.md), keep the same dataset and run directory.
+The trainer reads `$ACTVIEW_RUN/train.action_only.chat.jsonl`.
+Allow space for the loader's Arrow cache and the trainer's checkpoints.
 
 ```bash
-CUDA_VISIBLE_DEVICES=0,1,2,3 \
-torchrun --standalone --nproc_per_node=4 \
-  -m tot.sft.train_qlora_sft \
-  --model "$ACTVIEW_MODEL" \
-  --data "$ACTVIEW_RUN/train.action_only.chat.jsonl" \
-  --out "$ACTVIEW_RUN/adapter" \
-  --epochs 1 \
-  --batch 1 \
-  --grad_accum 12 \
-  --max_seq_len 20000 \
-  --thinking_mode on \
-  --seed 42 \
-  --lr 1e-4 \
-  --lora_r 96 \
-  --lora_alpha 384
+./actview check CWQ --stage train
+CUDA_VISIBLE_DEVICES=0,1,2,3 ./actview train CWQ --gpus 4
 ```
 
-The output directory contains the adapter weights and a `data_manifest.json`
-with the training input and tokenizer identity. Keep it with the synthesis
-and conversion manifests to identify the recipe used for the adapter.
-
-## One-step check
-
-Use a separate output directory for this single-GPU check. A successful run
-writes `adapter_config.json`, adapter weights and `data_manifest.json`.
+For a one-step check on a single GPU, use a small cohort. This runs the real
+training loop, with one update and no gradient accumulation across batches.
 
 ```bash
-CUDA_VISIBLE_DEVICES=0 python -m tot.sft.train_qlora_sft \
-  --model "$ACTVIEW_MODEL" --data "$ACTVIEW_RUN/train.action_only.chat.jsonl" \
-  --out "$ACTVIEW_RUN/check-adapter" --max_steps 1 --batch 1 --grad_accum 1 \
-  --max_seq_len 20000 --thinking_mode on --seed 42 --lr 1e-4 \
-  --lora_r 96 --lora_alpha 384
+export ACTVIEW_RUN="$PWD/outputs/kqa-check"
+./actview synthesize KQAPro --limit 4
+./actview train KQAPro --max-steps 1
+./actview eval KQAPro --adapter "$ACTVIEW_RUN/check-adapter" --sample-size 1
+unset ACTVIEW_RUN
 ```
 
-Next, [evaluate the adapter](evaluation.md).
+## Recipe
+
+| Setting | Default |
+| --- | --- |
+| Base | Qwen3-8B, loaded in 4 bits |
+| LoRA rank / alpha | 96 / 384 |
+| Epochs | 1, override with `--epochs` |
+| Batch per GPU / gradient accumulation | 1 / 12 |
+| GPUs | 1, select four with `--gpus 4` |
+| Learning rate / maximum sequence length | 0.0001 / 20,000 tokens |
+| Seed | 42 |
+
+The four-GPU recipe uses 48 examples per optimizer update. A single GPU uses 12.
+Inspect the exact invocation with `./actview train CWQ --gpus 4 --dry-run`.
+
+The adapter and `data_manifest.json` go to `$ACTVIEW_RUN/adapter/`, or to
+`check-adapter/` for a step-limited run. The default run directory is
+`outputs/actview-<dataset>`. Use a new directory for another experiment.
+Continue with [evaluation](evaluation.md).

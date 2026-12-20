@@ -1,0 +1,35 @@
+{
+  "CWQ": {
+    "history": "linear_window_v1",
+    "model": {
+      "repo": "YF0808/ActView-Qwen3-8B-CWQ",
+      "revision": "8b528956ca791ff6cf095e23bc1b929f06d5019e",
+      "files": {
+        "adapter_config.json": "47f152511882e36e23ef5335f1072f13908deedc7aba8594c3f425ab689779e0",
+        "adapter_model.safetensors": "2a7b29209cfdee08ee88138baeff20bdfadfd2f5f1f04ec6350c2020ee5f98e4"
+      }
+    }
+  },
+  "WebQSP": {
+    "history": "linear_window_v1",
+    "model": {
+      "repo": "YF0808/ActView-Qwen3-8B-WebQSP",
+      "revision": "0812e85d365250766a7ca87456b3fae323ae8168",
+      "files": {
+        "adapter_config.json": "cfbda32b758021ce00bcb80c8166f599e92d2d5e6237ccf672f87adc4961aedf",
+        "adapter_model.safetensors": "ad093474870ff1b319cc21abe0ef97189bb6f01ef209133c3e03441bfc0cd657"
+      }
+    }
+  },
+  "KQAPro": {
+    "history": "linear_window_v2",
+    "model": {
+      "repo": "YF0808/ActView-Qwen3-8B-KQAPro",
+      "revision": "d79704a8ae37347a648ca43f552aefa1d86c116e",
+      "files": {
+        "adapter_config.json": "e04d99b86f6fe82d35d25a4b9bdf633a7d120c1e097659974afa0dceb7407c71",
+        "adapter_model.safetensors": "faebeb69100e6094abba34070d85a29d846bc2b512085027438499a23ec0046e"
+      }
+    }
+  }
+}

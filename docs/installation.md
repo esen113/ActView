@@ -23,25 +23,67 @@ python -m pip install -r requirements.txt
 ```
 
 Synthesis uses the CPU and the [Qwen3-8B tokenizer](https://huggingface.co/Qwen/Qwen3-8B).
-Training and model evaluation require a CUDA GPU. Set `ACTVIEW_MODEL` to a
-local Qwen3-8B snapshot before sourcing the file to work offline. The default
-model is `Qwen/Qwen3-8B`.
+Training and model evaluation require a CUDA GPU.
 
-## Shared configuration
+## Environment checks
 
-Run the following from the repository root in each new Bash session.
+Run commands from the clone. The `actview` launcher loads the shared settings for each command.
 
 ```bash
-source .venv/bin/activate
-source scripts/runtime_neutral_thinking_on_20k.env
+./actview check
+./actview check KQAPro --stage synthesize
+./actview check KQAPro --stage eval
+./actview check CWQ --stage train
 ```
 
-The configuration retains the two most recent observations in detail and
-summarizes earlier interactions. It enables the thinking chat template and
-uses a 20,000-token input limit. Synthesis, training and evaluation share
-the tokenizer and the same resource and category naming conventions.
+The first check inspects package versions and reports the CUDA device count.
+The stage checks also look for the relevant benchmark files or locally generated
+training examples, a GPU for training or
+evaluation, and ODBC support for a Freebase graph. They run offline. A successful
+check does not establish remote database connectivity or GPU memory capacity.
 
-Next, [choose one benchmark](synthesis.md#benchmark-inputs).
+For a machine without a GPU, run `./actview demo` or synthesize training examples.
+For a local or offline model, set `ACTVIEW_MODEL` to a full Qwen3-8B snapshot.
+The default is `Qwen/Qwen3-8B`. The launcher uses the base tokenizer with thinking
+enabled and a 20,000-token input limit.
+
+## Docker
+
+Build on Linux x86-64. The image contains PyTorch for CUDA 12.8 and the Virtuoso
+ODBC client. The demo works on CPU. Live inference and training require a compatible
+NVIDIA driver and the NVIDIA Container Toolkit on the host.
+
+```bash
+docker build -t actview .
+docker run --rm actview demo
+docker run --rm --gpus all actview check
+```
+
+To reuse a local image with the same PyTorch, CUDA, Ubuntu and Python versions,
+pass `--build-arg PYTORCH_IMAGE=<image>` to `docker build`.
+
+For live KQA Pro inference, [prepare the files](synthesis.md#kqa-pro) on the host.
+This Bash example mounts the Git checkout and stores downloads and outputs outside
+the container. It runs under your user ID.
+
+```bash
+mkdir -p outputs "$HOME/.cache/actview"
+docker_args=(
+  --rm --gpus all --shm-size=4g --user "$(id -u):$(id -g)"
+  -e HOME=/tmp -e HF_HOME=/hf
+  -v "$PWD:/opt/actview:ro"
+  -v "$PWD/outputs:/opt/actview/outputs"
+  -v "$HOME/.cache/actview:/hf"
+)
+docker run "${docker_args[@]}" actview check KQAPro --stage eval
+docker run "${docker_args[@]}" actview eval KQAPro --pretrained --sample-size 1
+```
+
+Synthesis needs the mounted checkout so that its provenance check can read the Git
+commit. To use a local Virtuoso on Linux, add `--network host`, pass the
+[Freebase variables](synthesis.md#freebase) with `-e` and mount the snapshot
+read-only at `FREEBASE_SNAPSHOT_PATH` when synthesizing. Avoid including secrets
+in the image or command history.
 
 ## Tests
 
@@ -65,5 +107,5 @@ The repository includes schema files and indexes needed for tool navigation.
 Download questions, graph snapshots and model weights separately.
 
 - The Freebase resources in `tot/ontology/` derive from [Freebase](https://developers.google.com/freebase), a knowledge base developed by Metaweb and Google with community contributions. The structured data is available under [CC BY 2.5](https://creativecommons.org/licenses/by/2.5/). ActView extracts and organizes identifiers, types and property declarations for navigation.
-- The KQA Pro catalog derives from the [KQA Pro release](https://github.com/shijx12/KQAPro_Baselines). Its source knowledge base is distributed by the dataset authors.
+- The KQA Pro catalog and [example recording](assets/kqapro-example.json) adapt [KQA Pro](https://github.com/shijx12/KQAPro_Baselines) by Shulin Cao et al. They retain the [CC BY-SA 4.0 license](https://creativecommons.org/licenses/by-sa/4.0/). ActView groups fields into categories and records selected actions and observations.
 - See the [benchmark instructions](synthesis.md#benchmark-inputs) for the other original releases. Consult each distribution's terms before reuse.

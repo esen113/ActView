@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")"
+source scripts/runtime_neutral_thinking_on_20k.env
+exec python3 -m scripts.actview "$@"

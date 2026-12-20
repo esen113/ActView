@@ -1,84 +1,63 @@
-# Evaluate ActView
+# Evaluate an adapter
 
-Load the [shared configuration](installation.md#shared-configuration) and
-the [benchmark input block](synthesis.md#benchmark-inputs) used for training.
-Set `ACTVIEW_RUN` to the same run directory. Keep the starting-point policy
-and tokenizer consistent with the adapter's `data_manifest.json`.
+Use the [Python or Docker environment](installation.md).
+Place the original labeled split in the dataset directory, keeping all annotations.
+These provide starting information and references for scoring.
 
-## Choose the held-out split
-
-For KQA Pro, place the official `val.json` alongside `kb.json`.
-
-```bash
-ACTVIEW_QA="$ACTVIEW_DATA_DIR/val.json"
-eval_args=(--kg_backend kqapro --kqapro_kb_path "$ACTVIEW_DATA_DIR/kb.json")
-```
-
-For a Freebase dataset, choose one of the official labeled files below.
-Keep the original annotations, which supply the configured starting points
-and the references used for evaluation.
-
-| Dataset | File | Starting-point policy |
+| Dataset | Evaluation file | Graph |
 | --- | --- | --- |
-| CWQ | `ComplexWebQuestions_dev.json` | `catalog_v1` |
-| WebQSP | `WebQSP.test.json` | `catalog_v1` |
-| GrailQA | `grailqa_v1.0_dev.json` | `provided_roots_v1` |
+| KQAPro | `data/kqapro/val.json` | `data/kqapro/kb.json` |
+| CWQ | `data/CWQ/ComplexWebQuestions_dev.json` | Freebase |
+| WebQSP | `data/WebQSP/WebQSP.test.json` | Freebase |
+| GrailQA | `data/GrailQA/grailqa_v1.0_dev.json` | Freebase |
+
+See [benchmark sources and Freebase configuration](synthesis.md#benchmark-inputs).
+Set `ACTVIEW_DATA_DIR` for a different directory. GrailQA uses linked entities
+and starting class IDs from the annotated graph query, the paper's schema-oracle
+setting. The other three tasks use `catalog_v1`.
+
+## Evaluate a released adapter
 
 ```bash
-# Change the filename for WebQSP or GrailQA.
-ACTVIEW_QA="$ACTVIEW_DATA_DIR/ComplexWebQuestions_dev.json"
-eval_args=(
-  --kg_backend freebase_sparql
-  --freebase_sparql_url "$FREEBASE_SPARQL_URL"
-  --freebase_odbc_host "${FREEBASE_SQL_HOST:-127.0.0.1}"
-  --freebase_odbc_port "${FREEBASE_SQL_PORT:-1111}"
-)
+./actview check KQAPro --stage eval
+./actview eval KQAPro --pretrained --sample-size 1
 ```
 
-## Run local inference
-
-This recipe uses Hugging Face decoding on one GPU, greedy generation and
-a fixed sample of 1,000 questions. It disables the final guess on budget
-exhaustion. For a quick startup check, set `ACTVIEW_ADAPTER` to
-`$ACTVIEW_RUN/check-adapter`, `ACTVIEW_SAMPLE_SIZE=1` and `ACTVIEW_STEPS=2`
-first. Use a fresh output directory for each experiment. Reusing a prediction
-file resumes its completed question IDs.
+The launcher downloads the pinned LoRA and verifies both files. You can prefetch
+them with `./actview fetch KQAPro`. Model inference also needs Qwen3-8B.
+To use a local snapshot, set `ACTVIEW_MODEL` to its directory.
 
 ```bash
-ACTVIEW_ADAPTER="${ACTVIEW_ADAPTER:-$ACTVIEW_RUN/adapter}"
-ACTVIEW_SAMPLE_SIZE="${ACTVIEW_SAMPLE_SIZE:-1000}"
-ACTVIEW_STEPS="${ACTVIEW_STEPS:-200}"
-ACTVIEW_EVAL="${ACTVIEW_EVAL:-$ACTVIEW_RUN/eval-$ACTVIEW_SAMPLE_SIZE-steps$ACTVIEW_STEPS}"
-mkdir -p "$ACTVIEW_EVAL"
-export TOT_FINAL_GUESS_ON_BUDGET=0 TOT_DO_SAMPLE=0
-CUDA_VISIBLE_DEVICES=0 python -u -m tot.run \
-  --dataset "$ACTVIEW_DATASET" --path "$ACTVIEW_DATA_DIR" --qa_file "$ACTVIEW_QA" \
-  "${eval_args[@]}" --skip-cwq-download \
-  --llm_backend hf_chat --model_path "$ACTVIEW_MODEL" --lora_dir "$ACTVIEW_ADAPTER" \
-  --planner linear-cwq --sample_size "$ACTVIEW_SAMPLE_SIZE" --sample_seed 42 \
-  --max_steps "$ACTVIEW_STEPS" --stage_budget 50 --reason-max 70 --json-max 80 \
-  --relation-filter off --no_fallback_resolve --eval_mode exact \
-  --save_file "$ACTVIEW_EVAL/predictions.jsonl"
+./actview eval WebQSP --pretrained
+./actview eval CWQ --pretrained
 ```
 
-The JSONL output contains the question ID, prediction, reference answers,
-completion flag and `exact_score`. The runner gives unfinished questions zero.
-These are the repository's answer checks. Official leaderboard metrics may
-use a different evaluator. The command above uses no remote model judge.
+## Evaluate a local adapter
 
-## Read the complete prediction file
+Pass a directory that contains `adapter_config.json` and `adapter_model.safetensors`.
+The command below also works with a saved training checkpoint.
 
 ```bash
-python - "$ACTVIEW_EVAL/predictions.jsonl" <<'PY'
-import json
-import sys
-
-with open(sys.argv[1], encoding="utf-8") as f:
-    rows = [json.loads(line) for line in f if line.strip()]
-if not rows:
-    raise SystemExit("No saved predictions")
-print("Questions", len(rows))
-print("Finish rate", sum(bool(r["finished"]) for r in rows) / len(rows))
-print("Mean exact_score", sum(float(r["exact_score"]) for r in rows) / len(rows))
-PY
+./actview eval CWQ --adapter outputs/actview-CWQ/adapter --sample-size 100
 ```
+
+Without an explicit option, the launcher uses `ACTVIEW_ADAPTER` or the local
+`$ACTVIEW_RUN/adapter`. If neither exists it downloads the published adapter
+when available. GrailQA requires a local adapter.
+
+## Interpret a run
+
+The default command uses one GPU, greedy Hugging Face generation, seed 42,
+1,000 questions and a 200-step budget. Use `--steps` to change the budget.
+The agent can only use evidence the environment exposes. It cannot make a
+final guess after its budget runs out. No remote model judge is required.
+
+The terminal reports Finish rate, mean `exact_score` and the path to
+`predictions.jsonl`. Each row includes `qid`, `model_answer`, `gt_answer`,
+`finished` and `steps_used`. Unfinished questions score zero. These are the
+repository's answer checks. Official leaderboard scoring may differ.
+
+The default run directory is `outputs/actview-<dataset>`. Evaluations use a
+subdirectory named for the adapter, sample size and step limit. Repeating a
+command resumes completed IDs. Set `ACTVIEW_EVAL` to a fresh path when changing
+the underlying weights, graph snapshot or question file.

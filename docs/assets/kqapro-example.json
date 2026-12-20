@@ -1,0 +1,142 @@
+{
+  "source": "KQA Pro by Shulin Cao et al. (https://github.com/shijx12/KQAPro_Baselines)",
+  "adaptation": "ActView actions and selected evidence from a validation run",
+  "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "qid": "kqapro_val_10476",
+  "question": "Is the duration less than 238.9 seconds for the visual artwork whose official website is http://www.theflowersofwarmovie.com/?",
+  "events": [
+    {
+      "action": {
+        "name": "Project",
+        "args": {
+          "source": "all_entities"
+        }
+      },
+      "evidence": [
+        "S0 | kind=entity_set | size=16960 (exact)",
+        "\"Media and Content Metadata\" | 85 entries | Features [entities]"
+      ]
+    },
+    {
+      "action": {
+        "name": "Expand",
+        "args": {
+          "from_set": "S0",
+          "category_labels": [
+            "Media and Content Metadata"
+          ]
+        }
+      },
+      "evidence": [
+        "\"Digital Resources and URLs\" | 18 entries | Features [entities]"
+      ]
+    },
+    {
+      "action": {
+        "name": "Expand",
+        "args": {
+          "from_set": "S0",
+          "category_labels": [
+            "Digital Resources and URLs"
+          ]
+        }
+      },
+      "evidence": [
+        "attr:official website | \"official website\""
+      ]
+    },
+    {
+      "action": {
+        "name": "MatchFact",
+        "args": {
+          "from_set": "S0",
+          "scope": "attribute",
+          "key": "attr:official website",
+          "value": "http://www.theflowersofwarmovie.com/",
+          "value_type": "string",
+          "op": "=",
+          "output": "head",
+          "unit_policy": "same_unit"
+        }
+      },
+      "evidence": [
+        "S1 | kind=entity_set | size=1 (exact)",
+        "Q699224 | label=\"The Flowers of War\" | node_type=[\"Q11424\"]",
+        "attr:duration | \"duration\""
+      ]
+    },
+    {
+      "action": {
+        "name": "Filter",
+        "args": {
+          "from_set": "S1",
+          "attr": "pred:instance_of",
+          "op": "==",
+          "value": "visual artwork",
+          "value_type": "class_name_set"
+        }
+      },
+      "evidence": [
+        "S2 | kind=entity_set | size=1 (exact)",
+        "Q699224 | label=\"The Flowers of War\" | node_type=[\"Q11424\"]",
+        "attr:duration | \"duration\""
+      ]
+    },
+    {
+      "action": {
+        "name": "MatchFact",
+        "args": {
+          "from_set": "S2",
+          "scope": "attribute",
+          "key": "attr:duration",
+          "output": "fact"
+        }
+      },
+      "evidence": [
+        "S3 | kind=fact_set | size=1 (exact)",
+        "attr:duration | \"duration\""
+      ]
+    },
+    {
+      "action": {
+        "name": "Project",
+        "args": {
+          "from_set": "S3",
+          "field": "value",
+          "selection": "last"
+        }
+      },
+      "evidence": [
+        "S4 | kind=value_set | size=1 (exact)",
+        "{\"type\": \"quantity\", \"unit\": \"minute\", \"value\": 146}"
+      ]
+    },
+    {
+      "action": {
+        "name": "Compare",
+        "args": {
+          "from_set": "S4",
+          "value": "238.9 second",
+          "value_type": "quantity",
+          "op": "<",
+          "mode": "any",
+          "unit_policy": "same_unit"
+        }
+      },
+      "evidence": [
+        "Value: false"
+      ]
+    },
+    {
+      "action": {
+        "name": "Finish",
+        "args": {
+          "final answer": "no"
+        }
+      },
+      "evidence": [
+        "Finish: no"
+      ]
+    }
+  ]
+}
