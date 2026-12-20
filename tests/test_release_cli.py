@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 import re
 import subprocess
+import sys
 
 import pytest
 
@@ -14,6 +15,7 @@ from scripts import actview
 
 def cli(tmp_path, *args, success=True):
     env = {k: v for k, v in os.environ.items() if not k.startswith("ACTVIEW_")}
+    env["PATH"] = str(Path(sys.executable).parent) + os.pathsep + env["PATH"]
     env.update(ACTVIEW_RUN=str(tmp_path / "run with spaces"), ACTVIEW_DATA_DIR=str(tmp_path),
                HF_HUB_OFFLINE="1", FREEBASE_SPARQL_URL="http://example.invalid/private")
     result = subprocess.run([str(actview.ROOT / "actview"), *args], text=True,
@@ -97,3 +99,15 @@ def test_documented_downloads_are_pinned(tmp_path, dataset):
     assert all(re.fullmatch("[0-9a-f]{64}", h) for h in artifact["files"].values())
     cmd = cli(tmp_path, "eval", dataset, "--pretrained", "--sample-size", "1", "--dry-run")
     assert spec["model"]["revision"] in cmd and "--sample_size 1" in cmd
+
+
+def test_mini_uses_the_graph_for_both_evidence_and_answer(tmp_path):
+    text = cli(tmp_path, "demo", "--mini")
+    assert text.index("Filter") < text.index(" 3  Expand") < text.index("rel:director |") < text.index(" 4  MatchFact")
+    assert "Finish: Mira Lee" in text
+    graph = json.loads((actview.ROOT / "docs/assets/mini-kb.json").read_text())
+    graph["entities"]["Q15"]["name"] = "Ren Vale"
+    edited = tmp_path / "edited graph.json"
+    edited.write_text(json.dumps(graph))
+    changed = cli(tmp_path, "demo", "--mini", str(edited))
+    assert "Finish: Ren Vale" in changed and "Mira Lee" not in changed

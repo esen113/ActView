@@ -1,6 +1,7 @@
 # Evaluate an adapter
 
-Use the [Python or Docker environment](installation.md).
+Use the [Python or Docker environment](installation.md). See the
+[reproduction guide](reproduction.md) for paper settings and score interpretation.
 Place the original labeled split in the dataset directory, keeping all annotations.
 These provide starting information and references for scoring.
 
@@ -60,4 +61,5 @@ repository's answer checks. Official leaderboard scoring may differ.
 The default run directory is `outputs/actview-<dataset>`. Evaluations use a
 subdirectory named for the adapter, sample size and step limit. Repeating a
 command resumes completed IDs. Set `ACTVIEW_EVAL` to a fresh path when changing
-the underlying weights, graph snapshot or question file.
+the underlying weights, graph snapshot or question file. Different local adapters
+with the same folder name share the default output path.

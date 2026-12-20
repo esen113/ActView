@@ -19,18 +19,23 @@ SPLITS = {
 }
 
 
-def demo(step):
-    case = json.loads((ROOT / "docs/assets/kqapro-example.json").read_text())
-    print("ActView · recorded KQA Pro run ·", case["qid"])
-    print(case["question"])
-    for n, event in enumerate(case["events"], 1):
-        action = event["action"]
+def demo(step, mini):
+    if mini:
+        from scripts.mini import play
+        events = play(mini)
+    else:
+        case = json.loads((ROOT / "docs/assets/kqapro-example.json").read_text())
+        print("ActView · recorded KQA Pro run ·", case["qid"])
+        print(case["question"])
+        events = ((e["action"], e["evidence"]) for e in case["events"])
+    for n, (action, evidence) in enumerate(events, 1):
         print(f"\n{n:>2}  {action['name']}", json.dumps(action["args"], ensure_ascii=False))
         if step and sys.stdin.isatty():
             input("    Press Enter to reveal the observation ")
-        for line in event["evidence"]:
+        for line in evidence:
             print("    →", line)
-    print("\nRun live with  ./actview eval KQAPro --pretrained --sample-size 1")
+    if not mini:
+        print("\nRun live with  ./actview eval KQAPro --pretrained --sample-size 1")
 
 
 def positive(value):
@@ -43,7 +48,10 @@ def positive(value):
 def arguments():
     parser = argparse.ArgumentParser(prog="./actview", description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
-    show = commands.add_parser("demo", help="view a recorded run without downloads")
+    show = commands.add_parser("demo", help="replay a run or execute the tiny graph")
+    show.add_argument("--mini", type=Path, nargs="?", metavar="KB",
+                      const=ROOT / "docs/assets/mini-kb.json",
+                      help="execute scripted actions on the included graph or an edited copy")
     show.add_argument("--step", action="store_true", help="pause before each observation")
     for cmd, help_text in [
         ("check", "check the environment and optional benchmark files"),
@@ -279,9 +287,7 @@ def evaluate(args, data, run, model):
 
 def main():
     args = arguments()
-    if args.command == "demo":
-        return demo(args.step)
-    dataset = args.dataset
+    dataset = "KQAPro" if args.command == "demo" else args.dataset
     if dataset is None:
         return check(None, None, None)
     data = Path(os.getenv("ACTVIEW_DATA_DIR", ROOT / "data" / ("kqapro" if dataset == "KQAPro" else dataset)))
@@ -294,6 +300,8 @@ def main():
     if dataset == "KQAPro":
         os.environ.update(KQAPRO_RELATION_TAXONOMY=str(ROOT / "tot/ontology/catalogs/kqapro_qwen3_8b_leaf8_v1/taxonomy.json"),
                           KQAPRO_RELATION_TAXONOMY_STRICT="1")
+    if args.command == "demo":
+        return demo(args.step, args.mini)
     if args.command == "check":
         return check(dataset, data, args.stage, run)
     if args.command == "fetch":

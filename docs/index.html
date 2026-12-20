@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8f7f1">
+<title>ActView · Knowledge graph agents</title>
+<meta name="description" content="Explore a real nine-action ActView trace and see how an agent uncovers just enough evidence to query a knowledge graph.">
+<meta property="og:image" content="https://esen113.github.io/ActView/assets/actview-demo.gif">
+<link rel="stylesheet" href="assets/site.css">
+<script defer src="assets/replay.js"></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="#top"><svg width="35" height="34" viewBox="0 0 36 34" aria-hidden="true">
+  <path d="M6 25 17 6l12 19H6l17-10" stroke="currentColor" fill="none" stroke-width="2.2"/>
+  <circle cx="6" cy="25" r="5"/><circle cx="17" cy="6" r="5"/><circle cx="29" cy="25" r="5" fill="#057d70"/></svg>ActView</a>
+  <nav aria-label="Main"><a href="#demo">Demo</a><a href="#paper">Paper</a><a href="#results">Results</a><a href="https://github.com/esen113/ActView">GitHub ↗</a></nav>
+</header>
+<main id="top">
+  <section class="hero">
+    <div class="eyebrow"><span class="dot"></span> AAAI 2027 &nbsp; / &nbsp; <a href="mailto:chenyf08@bu.edu">Yifeng Chen</a></div>
+    <h1>ActView<span>.</span></h1>
+    <h2>Policy-Controlled Evidence Exposure for Knowledge Graph Agents</h2>
+    <p>Let the agent choose what to see. Keep the full result for computation.</p>
+    <div class="links"><a class="primary" href="#demo">Explore the demo ↓</a><a href="#paper">Abstract &amp; citation</a><a href="https://github.com/esen113/ActView#pretrained-models">Models ↗</a></div>
+  </section>
+  <section id="demo" aria-labelledby="demo-title">
+    <div class="section-title"><h2 id="demo-title">Inside one query</h2><span class="eyebrow">KQA Pro · recorded run</span></div>
+    <p>Step through the evidence a real agent received. The browser replays selected tool responses from one validation question. No model runs in the browser.</p>
+    <div class="player" id="player">
+      <div class="question"><div class="eyebrow">Question</div><div id="question">Loading the recorded question…</div></div>
+      <div class="workspace" hidden>
+        <div class="map">
+          <div class="map-top"><div class="modes"><button id="steps" aria-pressed="true">Steps</button><button id="facts" aria-pressed="false">Graph</button></div><label><input type="checkbox" id="reveal"> Preview all</label></div>
+          <div id="graph" aria-label="Steps in execution order"></div>
+          <div id="facts-view" hidden>
+            <svg viewBox="0 0 478 272" aria-label="Selected graph facts from the recording" role="img">
+              <g data-at="3"><path d="M239 63V106"/><text x="239" y="88">official website</text></g>
+              <g data-at="5"><path d="M198 156V183H107V212"/><text x="107" y="187">instance of</text></g>
+              <g data-at="4"><path d="M280 156V183H371V212"/><text x="371" y="187">duration</text></g>
+              <g data-at="1"><rect x="51" y="13" width="376" height="49" rx="12"/><text id="url-value" x="239" y="43"></text></g>
+              <g data-at="4"><rect x="97" y="106" width="284" height="50" rx="25"/><text id="film-value" x="239" y="137"></text></g>
+              <g data-at="5"><rect x="12" y="212" width="190" height="49" rx="12"/><text id="type-value" x="107" y="242"></text></g>
+              <g data-at="7"><rect x="276" y="212" width="190" height="49" rx="12"/><text id="duration-value" x="371" y="242"></text></g>
+            </svg>
+            <div class="graph-hint">Selected facts · URL given in the question</div>
+          </div>
+          <div class="key"><span>Revealed</span><span>Current</span><span>Later</span></div>
+        </div>
+        <div class="inspector" aria-live="polite" aria-atomic="true">
+          <div class="eyebrow" id="index"></div>
+          <h3 id="action"></h3>
+          <div id="explanation"></div>
+          <div class="tabs"><button type="button" id="show-evidence" aria-pressed="true">Evidence</button><button type="button" id="show-action" aria-pressed="false">Action JSON</button></div>
+          <pre id="output"></pre>
+        </div>
+      </div>
+      <div class="controls" hidden>
+        <button id="play" aria-label="Play steps">▶ Play</button>
+        <div id="progress" aria-label="Choose a step"></div>
+        <button id="prev" title="Left arrow" aria-label="Previous step">← <span>Previous</span></button>
+        <button id="next" class="primary" title="Right arrow">Next →</button>
+      </div>
+      <noscript>Use <a href="assets/kqapro-example.json">the JSON trace</a> or run <code>./actview demo</code> in the repository.</noscript>
+    </div>
+    <div class="note">Graph shows facts revealed so far. Preview all lets readers see ahead. The agent only receives evidence as it acts. <a href="assets/kqapro-example.json">View trace ↗</a></div>
+    <div class="mini"><div><h3>Try a live graph on your CPU</h3><p>Change a film credit and watch the same tool calls return a new answer.</p></div><a href="https://github.com/esen113/ActView#quick-start"><code>./actview demo --mini</code> ↗</a></div>
+  </section>
+  <section id="paper">
+    <div class="eyebrow">Paper · AAAI 2027</div>
+    <h2>Abstract</h2>
+    <p class="abstract">Knowledge-graph agents often retrieve more relations or entities than can fit in the model prompt. Most systems expose only a fixed subset of the retrieved information and discard the rest. This can hide evidence needed for the next reasoning step and can produce incorrect computations when a displayed preview is treated as the complete result. We call this mismatch between what the model sees and what the backend stores the observation–execution gap. ActView addresses this gap by separating evidence exploration from graph execution. The model progressively explores a structured view of the available relations, while the backend always applies selected operations to complete intermediate results. We also transform benchmark programs into training interactions that include the required exploration steps and verify that these interactions can be executed correctly on the knowledge graph. Across fixed 1,000-question evaluations, ActView achieves exact-match scores of 87.5 on CWQ, 92.2 on WebQSP, 91.3 on GrailQA, and 90.0 on KQA Pro. Compared with matched fixed-view baselines, ActView improves by 13.1 points on CWQ and 17.5 points on KQA Pro. Across all four benchmarks, it converts 98.2–99.8% of source programs into valid training interactions. Its advantage grows as backend results become larger, while total token usage decreases.</p>
+    <details id="citation"><summary>BibTeX citation</summary><pre>@inproceedings{chen2027actview,
+  title     = {{ActView}: Policy-Controlled Evidence Exposure for Knowledge Graph Agents},
+  author    = {Chen, Yifeng},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  year      = {2027}
+}</pre></details>
+  </section>
+  <section id="results">
+    <h2>Paper results</h2>
+    <p>Fixed subsets of 1,000 questions per benchmark. The released adapters are updated checkpoints. See the <a href="https://github.com/esen113/ActView/blob/main/docs/reproduction.md">reproduction guide</a> for training and scoring differences.</p>
+    <div class="scores">
+      <div>CWQ<strong>87.5</strong>Hits@1</div><div>WebQSP<strong>92.2</strong>Hits@1</div>
+      <div>GrailQA<strong>91.3</strong>Hits@1 · schema oracle</div><div>KQA Pro<strong>90.0</strong>Exact match</div>
+    </div>
+  </section>
+</main>
+<footer>ActView · Yifeng Chen · AAAI 2027<br>Trace adapted from <a href="https://github.com/shijx12/KQAPro_Baselines">KQA Pro</a> by Shulin Cao et al. under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Selected actions and observations are abbreviated for display.</footer>
+</body>
+</html>

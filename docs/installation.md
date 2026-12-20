@@ -9,9 +9,41 @@ cd ActView
 git rev-parse HEAD
 ```
 
+## Tiny graph on CPU
+
+The recorded example works with just Python 3 and Bash. The live film graph
+uses the regular graph executor with scripted actions. It needs a few Python
+packages, no GPU, downloaded model or database service. From the clone on
+Linux with Python 3.12, install the subset of the main requirements used by
+this demo. If you have the full environment, skip straight to the last line.
+
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+grep -E '^(numpy|inflect|langchain|requests)[=>]' requirements.txt | python -m pip install -r /dev/stdin
+./actview demo --mini --step
+```
+
+The [fictional film graph](assets/mini-kb.json) has 27 entities. Filtering by
+duration finds *The Last Tram*. Its 21 relations start as four categories.
+Opening **Professional and Academic Relationships** exposes the director field.
+The executor follows that edge and reads the name. To try a counterfactual,
+change a credit on a copy of the graph.
+
+```bash
+mkdir -p outputs
+sed 's/Mira Lee/Ren Vale/' docs/assets/mini-kb.json > outputs/edited-film.json
+./actview demo --mini outputs/edited-film.json
+```
+
+The final answer changes from `Mira Lee` to `Ren Vale`. The action sequence is
+fixed for this example, and the tool responses are computed on each run.
+For a model that chooses its own actions, use the full installation below.
+
 ## Python environment
 
 The commands below target Linux x86-64, Python 3.12 and CUDA 12.8.
+Review [hardware requirements](hardware.md) and [troubleshooting](troubleshooting.md).
 
 ```bash
 python3.12 -m venv .venv
@@ -36,7 +68,7 @@ Run commands from the clone. The `actview` launcher loads the shared settings fo
 ./actview check CWQ --stage train
 ```
 
-The first check inspects package versions and reports the CUDA device count.
+These checks target the full environment. The first check inspects package versions and reports the CUDA device count.
 The stage checks also look for the relevant benchmark files or locally generated
 training examples, a GPU for training or
 evaluation, and ODBC support for a Freebase graph. They run offline. A successful
@@ -56,6 +88,7 @@ NVIDIA driver and the NVIDIA Container Toolkit on the host.
 ```bash
 docker build -t actview .
 docker run --rm actview demo
+docker run --rm --network none actview demo --mini
 docker run --rm --gpus all actview check
 ```
 

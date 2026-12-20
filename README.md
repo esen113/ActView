@@ -1,19 +1,49 @@
 # ActView
 
-**ActView: Policy-Controlled Evidence Exposure for Knowledge Graph Agents**
+**Policy-Controlled Evidence Exposure for Knowledge Graph Agents**
 
-[Yifeng Chen](mailto:chenyf08@bu.edu) · AAAI 2027 · [MIT code license](LICENSE)
+[Yifeng Chen](mailto:chenyf08@bu.edu) · AAAI 2027
 
-ActView trains a language model to choose which parts of a knowledge graph to inspect.
-The model can open a category, read the relations it contains and query those relations.
-The graph engine keeps the complete result of each query, even when the model sees a short preview.
+[Abstract & citation](https://esen113.github.io/ActView/#paper) · [Project page](https://esen113.github.io/ActView/) · [Interactive demo](https://esen113.github.io/ActView/#demo) · [Models](#pretrained-models) · [Release](https://github.com/esen113/ActView/releases/tag/v1.0.0) · [MIT license](LICENSE)
 
-[Try the demo](#try-the-demo) · [Pretrained models](#pretrained-models) · [Run a model](#run-a-model) · [Train](#train-an-adapter) · [Paper results](#paper-results) · [Docker](docs/installation.md#docker)
+ActView lets a language model choose which graph relations to inspect while the query engine computes over complete results.
 
-## Try the demo
+![A CWQ example showing how the agent expands a category, selects a relation and queries all matching entities.](docs/assets/actview-case-study.svg)
 
-With Git, Bash and Python 3, run a recorded KQA Pro example in your terminal.
-It needs no GPU, graph server or model download.
+**[Step through a real query →](https://esen113.github.io/ActView/#demo)**
+
+The agent starts with 16,960 entities. Watch it uncover a website field, identify
+a film and check its running time. Switch between the steps and the graph to see
+which facts each tool call reveals.
+
+[![Animated replay of a KQA Pro validation question with actions, disclosed facts and the final comparison.](docs/assets/actview-demo.gif)](https://esen113.github.io/ActView/#demo)
+
+## News
+
+- **December 2026** · [ActView v1.0.0](https://github.com/esen113/ActView/releases/tag/v1.0.0) includes three Qwen3-8B adapters, a browser replay and an editable local knowledge graph.
+- **AAAI 2027** · ActView has been accepted. Read the [abstract](https://esen113.github.io/ActView/#paper) or copy the [citation](#citation).
+
+## Main results
+
+The paper compares Qwen3-8B systems on fixed 1,000-question subsets sampled with seed 42.
+Scores are percentages. These measurements belong to the original experiments.
+For example, the paper's KQA Pro experiment sampled 10,000 training questions.
+The downloadable 30k adapter uses a larger pool.
+
+| Benchmark | Paper metric | ActView |
+| --- | --- | ---: |
+| ComplexWebQuestions | Hits@1 | **87.5** |
+| WebQSP | Hits@1 | **92.2** |
+| GrailQA | Hits@1 | **91.3** |
+| KQA Pro | Exact-match accuracy | **90.0** |
+
+GrailQA uses benchmark-provided entity and class anchors. [Reproduction and scoring](docs/reproduction.md)
+
+## Quick start
+
+### Replay a validation run
+
+With Git, Bash and Python 3, run the interactive recording without a model or GPU.
 
 ```bash
 git clone https://github.com/esen113/ActView.git
@@ -21,15 +51,29 @@ cd ActView
 ./actview demo --step
 ```
 
-Press Enter to reveal each tool response. Use `./actview demo` to print the whole run.
-The agent starts with 16,960 entities. It opens **Media and Content Metadata**, then
-**Digital Resources and URLs**, to find the official website field. Matching the URL
-identifies *The Flowers of War*. The agent reads its running time of 146 minutes and
-answers **no** to a question asking whether it runs for less than 238.9 seconds.
-The [recording](docs/assets/kqapro-example.json) pairs each real action with selected lines of evidence.
-It adapts [KQA Pro](https://github.com/shijx12/KQAPro_Baselines) by Shulin Cao et al. under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+Press Enter to reveal each observation. Omit `--step` for the full run. The
+[recording](docs/assets/kqapro-example.json) pairs actions with selected evidence
+from [KQA Pro](https://github.com/shijx12/KQAPro_Baselines) by Shulin Cao et al.
+under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
-![A CWQ trajectory in which the agent expands the Location branch, selects a commercial emissions relation, and identifies Jefferson County.](docs/assets/actview-case-study.svg)
+### Query a tiny graph on your CPU
+
+After [installing the small CPU environment](docs/installation.md#tiny-graph-on-cpu),
+run the real graph tools with a scripted sequence of six actions.
+
+```bash
+./actview demo --mini --step
+```
+
+The agent filters films by duration, expands a category, follows the director
+relation and returns **Mira Lee**. [Edit the graph and rerun](docs/installation.md#tiny-graph-on-cpu)
+to see the answer change. No Freebase server or model download is required.
+
+### Run the trained agent
+
+For live model inference, begin with [one KQA Pro question](#evaluation).
+See [hardware](docs/hardware.md) and [installation](docs/installation.md) for
+GPU and Docker options. For CWQ, WebQSP or GrailQA, see [Freebase](docs/freebase.md).
 
 ## Pretrained models
 
@@ -48,27 +92,7 @@ WebQSP was trained directly on WebQSP. KQA Pro used a pool of 30,000 questions.
 The public runtime uses revised instructions. To create your own training examples,
 follow the [synthesis guide](docs/synthesis.md).
 
-## Run a model
-
-[Install the environment](docs/installation.md) and start with KQA Pro. It runs on a local JSON
-graph. Put the official `kb.json` and `val.json` in `data/kqapro/`. The command below
-downloads the adapter, loads Qwen3-8B and runs one live validation question.
-
-```bash
-./actview check KQAPro --stage eval
-./actview eval KQAPro --pretrained --sample-size 1
-```
-
-For CWQ and WebQSP, [connect to Freebase](docs/synthesis.md#freebase) first.
-The default evaluation samples 1,000 questions with seed 42 and writes predictions
-under `outputs/`. See [evaluation](docs/evaluation.md) for split files and scoring.
-
-```bash
-./actview eval CWQ --pretrained
-./actview eval WebQSP --pretrained
-```
-
-## Train an adapter
+## Training
 
 For a full CWQ run, [prepare the original benchmark and Freebase](docs/synthesis.md#freebase).
 The first command runs the reference queries and prepares action examples locally.
@@ -92,28 +116,38 @@ export ACTVIEW_RUN="$PWD/outputs/kqa-small"
 unset ACTVIEW_RUN
 ```
 
+## Evaluation
+
+[Install the environment](docs/installation.md) and start with [KQA Pro](docs/synthesis.md#kqa-pro). It runs on a local JSON
+graph. Put the official `kb.json` and `val.json` in `data/kqapro/`. The command below
+downloads the adapter, loads Qwen3-8B and runs one live validation question.
+
+```bash
+./actview check KQAPro --stage eval
+./actview eval KQAPro --pretrained --sample-size 1
+```
+
+For CWQ and WebQSP, [connect to Freebase](docs/synthesis.md#freebase) first.
+The default evaluation samples 1,000 questions with seed 42 and writes predictions
+under `outputs/`. See [evaluation](docs/evaluation.md) for split files and scoring.
+
+```bash
+./actview eval CWQ --pretrained
+./actview eval WebQSP --pretrained
+```
+
+## Guides
+
 | Guide | What it covers |
 | --- | --- |
+| [Hardware](docs/hardware.md) | GPU, memory and disk planning |
+| [Freebase](docs/freebase.md) | Snapshot, Virtuoso import and connectivity checks |
+| [Reproduction](docs/reproduction.md) | Evaluation protocol and checkpoint differences |
+| [Troubleshooting](docs/troubleshooting.md) | Problems with downloads, setup and evaluation |
 | [Installation](docs/installation.md) | Python, Docker, environment checks and tests |
 | [Synthesis](docs/synthesis.md) | Benchmark files, reference queries and evidence checks |
 | [Training](docs/training.md) | Action-only supervision, QLoRA settings and artifacts |
 | [Evaluation](docs/evaluation.md) | Loading adapters, running inference and reading predictions |
-
-## Paper results
-
-The paper compares Qwen3-8B systems on fixed 1,000-question subsets sampled with seed 42.
-Scores are percentages. These measurements belong to the original experiments.
-For example, the paper's KQA Pro experiment sampled 10,000 training questions.
-The downloadable 30k adapter uses a larger pool.
-
-| Benchmark | Paper metric | ActView |
-| --- | --- | ---: |
-| ComplexWebQuestions | Hits@1 | **87.5** |
-| WebQSP | Hits@1 | **92.2** |
-| GrailQA | Hits@1 | **91.3** |
-| KQA Pro | Exact-match accuracy | **90.0** |
-
-GrailQA uses benchmark-provided entity and class anchors. [Evaluation settings](docs/evaluation.md)
 
 ## Code map
 

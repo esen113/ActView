@@ -31,25 +31,12 @@ reference queries and answers. The [evaluation files](evaluation.md) go in the s
 | WebQSP | [WebQSP.train.json](https://www.microsoft.com/en-us/download/details.aspx?id=52763) | Linked entity IDs |
 | GrailQA | [grailqa_v1.0_train.json](https://github.com/dki-lab/GrailQA) | Linked entities and starting class IDs |
 
-Use a Virtuoso instance loaded with the matching Freebase snapshot. The client connects
-through HTTP and ODBC. On Ubuntu, install `unixodbc`, `odbcinst` and `libvirtodbc0`.
-Register the installed driver as `Virtuoso`. The Docker image includes this client setup.
+Follow the [Freebase setup guide](freebase.md) for a snapshot, Virtuoso
+installation, bulk loading and connection checks. A ready server only requires
+[client configuration](freebase.md#connect-actview). Confirm the source files
+and driver registration before synthesis.
 
 ```bash
-python -m pip install pyodbc
-odbcinst -q -d -n Virtuoso
-```
-
-The following example assumes a local server with the indicated graph URI.
-Change the ports, graph URI and snapshot path for your instance. Use
-`FREEBASE_DBA_USER` and `FREEBASE_DBA_PASSWORD` for custom SQL credentials.
-Synthesis reads the database file to identify the snapshot in the run manifest.
-Evaluation needs the service endpoints only.
-
-```bash
-export FREEBASE_SPARQL_URL='http://127.0.0.1:8890/sparql?default-graph-uri=http://freebase.com'
-export FREEBASE_SQL_HOST=127.0.0.1 FREEBASE_SQL_PORT=1111
-export FREEBASE_SNAPSHOT_PATH=/path/to/virtuoso.db
 ./actview check CWQ --stage synthesize
 ```
 
