@@ -1,0 +1,25 @@
+{
+  "atomic_fallback_count": 3,
+  "catalog_relation_count": 1269,
+  "catalog_version": "60509932440fdf10aa29eb70",
+  "errors": [],
+  "expected_relation_count": 1269,
+  "extra_relation_count": 0,
+  "generic_category_count": 0,
+  "leaf_assignment_count": 1269,
+  "leaf_count": 510,
+  "max_depth": 3,
+  "max_leaf_size": 8,
+  "mean_leaf_size": 2.488235294117647,
+  "min_leaf_size": 1,
+  "missing_relation_count": 0,
+  "node_count": 583,
+  "role_counts": {
+    "attr": 629,
+    "pred": 2,
+    "qual": 275,
+    "rel": 363
+  },
+  "schema_version": "kqapro_relation_taxonomy_v1",
+  "valid": true
+}

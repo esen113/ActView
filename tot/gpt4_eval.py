@@ -1,0 +1,195 @@
+# -*- coding: utf-8 -*-
+"""
+gpt4_eval.py — 使用 OpenAI Python SDK 1.x 的语义评分工具
+
+用法：
+    from tot.gpt4_eval import gpt4_score
+    sc = gpt4_score(question, reference, candidate)  # 0.0 ~ 1.0
+
+环境变量：
+    OPENAI_API_KEY       必须提供
+    OPENAI_EVAL_MODEL    可选，默认 "gpt-4o-mini"
+"""
+import os
+import re
+import json
+from typing import Any, Optional
+
+try:
+    from openai import OpenAI  # 1.x 客户端
+except Exception as e:
+    OpenAI = None  # 允许导入失败；调用时抛异常
+
+
+MODEL = os.getenv("OPENAI_EVAL_MODEL", "gpt-4o-mini")
+
+SYSTEM_PROMPT = (
+    "You are an impartial grader.\n"
+    "Given a question, a reference answer, and a candidate answer, "
+    "return ONLY a JSON object like {\"score\": 0.0-1.0}.\n\n"
+    "Scoring policy (semantic hit@1 / hit-any):\n"
+    "• If answers contain multiple items (comma/newline separated or a JSON array), treat them as SETS: order and duplicates do not matter.\n"
+    "• Extract the answer items/entities from both reference and candidate.\n"
+    "• Treat aliases/translations/different-language names for the SAME entity as a match (e.g., \"Hochchinesisch\" ≈ \"Standard Chinese\").\n"
+    "• Score is BINARY:\n"
+    "  - If candidate has ANY item that semantically matches ANY reference item, score = 1.0.\n"
+    "  - Otherwise score = 0.0.\n"
+    "• Ignore extra incorrect items in the candidate as long as there is at least one correct hit.\n"
+    "• Output ONLY: {\"score\": <float in [0,1]>}"
+)
+
+def _stringify_answer(value: Any) -> str:
+    if value is None:
+        return ""
+    if isinstance(value, (list, tuple, set)):
+        items = []
+        for x in value:
+            if x is None:
+                continue
+            s = str(x).strip()
+            if s:
+                items.append(s)
+        return json.dumps(items, ensure_ascii=False)
+    return str(value)
+
+
+def _extract_score(raw: str) -> Optional[float]:
+    """从模型回复中提取 {"score": x} 或裸数字/百分比。"""
+    if not raw:
+        return None
+    # JSON 块
+    m = re.search(r'\{[^{}]*"score"[^{}]*\}', raw, re.I | re.S)
+    if m:
+        try:
+            val = json.loads(m.group(0))["score"]
+            return max(0.0, min(1.0, float(val)))
+        except Exception:
+            pass
+    # 裸数字或百分比
+    m = re.search(r'(-?\d+(?:\.\d+)?)(\s*%)?', raw)
+    if m:
+        val = float(m.group(1))
+        if m.group(2):
+            val /= 100.0
+        return max(0.0, min(1.0, val))
+    return None
+
+
+def gpt4_score(
+    question: str,
+    reference: Any,
+    candidate: Any,
+    *,
+    model: str = MODEL,
+    max_retry: int = 2,
+    temperature: float = 0.0,
+) -> float:
+    """
+    用 OpenAI 1.x 客户端打分。成功返回 [0,1] 浮点；失败抛 RuntimeError。
+    """
+    if OpenAI is None:
+        raise RuntimeError("OpenAI SDK 未安装或非 1.x 版本；请 `pip install -U openai>=1,<2`。")
+
+    client = OpenAI()  # 读取 OPENAI_API_KEY 环境变量
+    messages = [
+        {"role": "system", "content": SYSTEM_PROMPT},
+        {
+            "role": "user",
+            "content": (
+                "Question:\n{q}\n\nReference answer:\n{ref}\n\nCandidate answer:\n{cand}"
+            ).format(
+                q=str(question or ""),
+                ref=_stringify_answer(reference),
+                cand=_stringify_answer(candidate),
+            )
+        },
+    ]
+
+    last_err = None
+    for _ in range(max_retry + 1):
+        try:
+            resp = client.chat.completions.create(
+                model=model,
+                messages=messages,
+                temperature=temperature,
+            )
+            txt = resp.choices[0].message.content or ""
+            sc = _extract_score(txt)
+            if sc is None:
+                raise RuntimeError(f"解析评分失败：{txt[:200]}")
+            return float(sc)
+        except Exception as e:
+            last_err = e
+            continue
+
+    raise RuntimeError(f"GPT 评测调用失败：{last_err}")
+
+
+def local_llm_score(
+    question: str,
+    reference: Any,
+    candidate: Any,
+    llm: Any,
+    *,
+    max_retry: int = 1,
+    temperature: float = 0.0,
+    max_new_tokens: int = 64,
+) -> float:
+    """
+    Use the already-loaded runtime LLM as the same semantic hit-any judge.
+
+    This keeps the output contract identical to gpt4_score but avoids loading or
+    calling a second judge model. The caller is responsible for passing the
+    inference LLM object used by GraphAgent.
+    """
+    if llm is None or not hasattr(llm, "invoke"):
+        raise RuntimeError("local_llm_score requires an llm object with invoke().")
+
+    user_block = (
+        "Question:\n{q}\n\nReference answer:\n{ref}\n\nCandidate answer:\n{cand}\n\n"
+        "Return ONLY the JSON object."
+    ).format(
+        q=str(question or ""),
+        ref=_stringify_answer(reference),
+        cand=_stringify_answer(candidate),
+    )
+    prompt = f"{SYSTEM_PROMPT}\n\n{user_block}"
+
+    last_err = None
+    for _ in range(max_retry + 1):
+        try:
+            txt = llm.invoke(
+                prompt,
+                purpose="eval",
+                expect_json=True,
+                json_object=True,
+                max_new_tokens=max(1, int(max_new_tokens)),
+                do_sample=False,
+                temperature=float(temperature),
+            )
+            sc = _extract_score(str(txt or ""))
+            if sc is None:
+                raise RuntimeError(f"解析评分失败：{str(txt or '')[:200]}")
+            return float(sc)
+        except TypeError:
+            try:
+                txt = llm.invoke(
+                    prompt,
+                    expect_json=True,
+                    json_object=True,
+                    max_new_tokens=max(1, int(max_new_tokens)),
+                    do_sample=False,
+                    temperature=float(temperature),
+                )
+                sc = _extract_score(str(txt or ""))
+                if sc is None:
+                    raise RuntimeError(f"解析评分失败：{str(txt or '')[:200]}")
+                return float(sc)
+            except Exception as exc:
+                last_err = exc
+                continue
+        except Exception as exc:
+            last_err = exc
+            continue
+
+    raise RuntimeError(f"本地 LLM 评测调用失败：{last_err}")

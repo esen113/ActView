@@ -1,0 +1,30 @@
+# Local environments and credentials
+.venv/
+.env
+.env.*
+*.pem
+*.key
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+*.egg-info/
+.ipynb_checkpoints/
+.vscode/
+.idea/
+.DS_Store
+
+# External inputs and generated artifacts
+/data/
+/tot/data/
+/tot/infer_outputs/
+/models/
+/outputs/
+/runs/
+/logs/
+/wandb/
+*.log
+*.safetensors
+*.pt
+*.pth
+*.ckpt

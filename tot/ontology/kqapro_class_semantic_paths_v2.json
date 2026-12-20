@@ -1,0 +1,66 @@
+{
+  "format_version": 1,
+  "source_role": "kqapro_concept_semantics",
+  "description": "Offline semantic prefixes for public concept roots and explicit cut points. The nearest declared semantic anchor starts the navigation path; original KB edges remain unchanged. Assignments were checked against all 794 public concepts and their parent edges, without questions, gold queries, instance values or split membership. Attribute, relation and qualifier trees are not duplicated.",
+  "groups": [
+    {"key": "places", "label": "Places and environments", "children": [
+      {"key": "settlements", "label": "Cities, settlements and neighborhoods", "source_keys": "Q1549591 Q2755753 Q498162 Q5119 Q515 Q2974552 Q15063611 Q21010817 Q1093829 Q1637706 Q7930989 Q1187811 Q62049 Q1357964 Q21503295 Q486972 Q1266818 Q22865 Q18511725 Q200250 Q1907114 Q123705 Q2264924 Q21507383 Q50330360 Q21518270 Q3957 Q15127012 Q12813115 Q532 Q751708"},
+      {"key": "territories", "label": "Countries and administrative territories", "source_keys": "Q56061 Q3750285 Q1006876 Q13410522 Q56064719 Q180673 Q484170 Q747074 Q57156205 Q6256 Q13410400 Q13217186 Q13212489 Q13410422 Q11812346 Q13410438 Q179872 Q13410454 Q13410464 Q13410485 Q13410496 Q13414754 Q13414757 Q13414758 Q13414759 Q13414761 Q13414763 Q11774097 Q13415368 Q13415369 Q12178928 Q6465 Q15617994 Q48349 Q10864048 Q22670030 Q1138494 Q3024240 Q112099 Q1002812 Q262166 Q13217644 Q2039348 Q769603 Q1187580 Q13410524 Q50337 Q11828004 Q1615742 Q15089 Q162620 Q134390 Q24746 Q36784 Q16110 Q14762300 Q3624078 Q779415 Q5327704 Q7275 Q1221156 Q13390680 Q35657 Q1136601 Q876102"},
+      {"key": "land-water", "label": "Landforms, waters and ecosystems", "source_keys": "Q4421 Q82794 Q1402592 Q23397 Q271669 Q46831 Q34763 Q4022 Q2507626"},
+      {"key": "sites", "label": "Buildings, facilities and transport sites", "source_keys": "Q209465 Q39614 Q157570 Q13226383 Q55488 Q24398318 Q34442 Q741118 Q3491904"}
+    ]},
+    {"key": "society", "label": "People, society and institutions", "children": [
+      {"key": "people", "label": "People, identities and occupations", "source_keys": "Q1347367 Q133004 Q9415 Q28790362 Q41710 Q101352 Q11879590 Q4220920 Q5 Q12308941 Q231002 Q12737077 Q4164871 Q28640 Q874405 Q1707847 Q3409032"},
+      {"key": "government-law", "label": "Government, law and political organization", "source_keys": "Q37726 Q1464916 Q164950 Q15169167 Q1307214 Q842332 Q7188 Q2285706 Q1938208 Q15238777 Q56019 Q14934048 Q7278 Q294414 Q780687 Q49773 Q1896989 Q1047698"},
+      {"key": "organizations", "label": "Organizations, industries and associations", "source_keys": "Q48204 Q11488158 Q268592 Q6881511 Q157031 Q8148 Q891723 Q18811583 Q1685451 Q1269299 Q57653825"},
+      {"key": "education", "label": "Education, qualifications and research institutions", "source_keys": "Q189533 Q4671277 Q4671286 Q383092 Q1055028 Q2581649 Q1849445 Q2385804 Q38723 Q1321960 Q6540832 Q963908 Q23002054 Q23002039 Q31855 Q15936437 Q3914 Q398141 Q233324"},
+      {"key": "beliefs", "label": "Religions, beliefs and philosophical traditions", "source_keys": "Q5390013 Q60075825 Q117850 Q20643955 Q332102 Q2915955 Q13414953 Q4392985 Q11688446 Q193291 Q1509831"},
+      {"key": "recognition", "label": "Awards, honors and formal designations", "source_keys": "Q618779 Q732997 Q38033430 Q7585305 Q4220917 Q40237 Q30634609 Q378427 Q131647 Q110145 Q223703 Q11448906 Q268200 Q15229229"}
+    ]},
+    {"key": "culture", "label": "Arts, media and language", "children": [
+      {"key": "screen", "label": "Film, television, broadcasting and news media", "source_keys": "Q229390 Q29168811 Q11086742 Q5009242 Q1414729 Q1983062 Q24869 Q759853 Q86850 Q201658 Q1762059 Q24856 Q196600 Q589183 Q561068 Q2001305 Q15961987 Q1254874 Q15416 Q5398426 Q21191270 Q1616075 Q10689397"},
+      {"key": "music", "label": "Music, recordings and instruments", "source_keys": "Q482994 Q215380 Q1254773 Q6607 Q3152908 Q188451 Q28820001 Q207628 Q34379 Q19659292 Q18127 Q5741069 Q134556 Q7366 Q4176708 Q208569"},
+      {"key": "works", "label": "Literature, visual art and creative works", "source_keys": "Q17537576 Q20655472 Q223393 Q7725634 Q8274 Q3305213 Q125191 Q25379 Q11060274 Q282939 Q15850590 Q3331189 Q4502142 Q13406463 Q47461344"},
+      {"key": "language", "label": "Languages, scripts and written expression", "source_keys": "Q185087 Q9779 Q11077643 Q45762 Q918270 Q34770 Q25295 Q1288568 Q33742 Q1969448"},
+      {"key": "fiction", "label": "Fictional characters, worlds and entities", "source_keys": "Q15711870 Q1114461 Q95074 Q3247351 Q15708422 Q1307329 Q15238535 Q15632617 Q17305127 Q21192438 Q559618 Q15773347 Q14514600 Q2239243 Q15773317"},
+      {"key": "styles", "label": "Artistic forms, cultural traditions and performance groups", "source_keys": "Q32880 Q56055944 Q968159 Q1141470 Q10648343 Q483394 Q1968435"}
+    ]},
+    {"key": "science", "label": "Science, living systems and health", "children": [
+      {"key": "biology", "label": "Organisms, anatomy and biological processes", "source_keys": "Q2996394 Q1058795 Q2914458 Q23786 Q55983715 Q170065 Q2515887 Q1811014 Q41274 Q7189713 Q290 Q16521 Q427626"},
+      {"key": "chemistry", "label": "Chemical substances, materials and food", "source_keys": "Q8066 Q214609 Q41014950 Q11173 Q11344 Q79529 Q56256178 Q15711994 Q127980 Q25403900 Q17339814 Q903495 Q8063 Q19861951 Q652555"},
+      {"key": "medicine", "label": "Diseases, medicines and clinical care", "source_keys": "Q1931388 Q1441305 Q12136 Q8386 Q2438541 Q930752 Q12140 Q169872 Q179661"},
+      {"key": "physical", "label": "Physical quantities, astronomy and natural phenomena", "source_keys": "Q125928 Q17444909 Q3235978 Q1075 Q190291 Q11379 Q3504248 Q1054444 Q1132631 Q2537 Q174923 Q206717"},
+      {"key": "knowledge", "label": "Knowledge, academic disciplines and inquiry", "source_keys": "Q11862829 Q849359 Q9081 Q1799072"}
+    ]},
+    {"key": "technology", "label": "Technology, products and economic assets", "children": [
+      {"key": "computing", "label": "Computing, software and digital systems", "source_keys": "Q1172540 Q3395171 Q5975031 Q3943414 Q1437937 Q62505 Q9143 Q188267 Q207621 Q56682555 Q210167 Q1137109"},
+      {"key": "transport", "label": "Vehicles, propulsion and transport engineering", "source_keys": "Q20027953 Q17412622 Q39804 Q1301433 Q11482290 Q752870"},
+      {"key": "objects", "label": "Tools, manufactured objects and engineering structures", "source_keys": "Q18545 Q17644823 Q1249453 Q2424752 Q7816242 Q39546"},
+      {"key": "assets", "label": "Money, ownership and commercial rights", "source_keys": "Q8142 Q28795800 Q2578557 Q975783 Q756202 Q167270"}
+    ]},
+    {"key": "activities-concepts", "label": "Activities, events and conceptual structures", "children": [
+      {"key": "sports", "label": "Sports, games, teams and competitions", "source_keys": "Q694589 Q17156793 Q476028 Q1151733 Q13027888 Q13393265 Q55386374 Q1366722 Q4498974 Q953813 Q6979593 Q622521 Q1750919 Q20639856 Q526719 Q2312410 Q27020041 Q159821 Q3244175 Q31629 Q659563 Q82414"},
+      {"key": "events", "label": "Ceremonies, festivals, contests and recurring events", "source_keys": "Q476300 Q16913666 Q667276 Q4801521 Q4504495 Q27787439 Q19311591 Q18640746 Q15275719"},
+      {"key": "actions", "label": "Actions, processes and incidents", "source_keys": "Q1914636 Q3533467 Q1355387 Q844482 Q8065 Q3249551 Q3774758 Q11822042 Q198"},
+      {"key": "formal", "label": "Concepts, entities, properties and relations", "source_keys": "Q24229398 Q151885 Q976981 Q16887380 Q24575087 Q286583 Q483247 Q621184 Q937228 Q3505845 Q11064354"},
+      {"key": "time-history", "label": "Time, calendars and historical societies", "source_keys": "Q28171280 Q47018901 Q10291405 Q11514315 Q12143"}
+    ]}
+  ],
+  "additional_assignments": [
+    {"path_key": "culture/music", "source_keys": "Q638 Q217199 Q8361"},
+    {"path_key": "technology/computing", "source_keys": "Q7397 Q80006"},
+    {"path_key": "society/organizations", "source_keys": "Q43229"},
+    {"path_key": "culture/screen", "source_keys": "Q11424 Q932586 Q38926 Q340169 Q381243"},
+    {"path_key": "culture/works", "source_keys": "Q735 Q93184"},
+    {"path_key": "society/government-law", "source_keys": "Q7163 Q8458"},
+    {"path_key": "science/knowledge", "source_keys": "Q336 Q42240"},
+    {"path_key": "society/beliefs", "source_keys": "Q5891"},
+    {"path_key": "activities-concepts/sports", "source_keys": "Q349 Q33881 Q7889 Q160738"},
+    {"path_key": "society/people", "source_keys": "Q17884"},
+    {"path_key": "science/biology", "source_keys": "Q4"},
+    {"path_key": "places/sites", "source_keys": "Q16560"},
+    {"path_key": "places/land-water", "source_keys": "Q46169"},
+    {"path_key": "science/chemistry", "source_keys": "Q2095"},
+    {"path_key": "culture/styles", "source_keys": "Q83364"}
+  ]
+}

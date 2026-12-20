@@ -1,0 +1,110 @@
+{
+  "artifacts": [
+    "taxonomy.json",
+    "relations.jsonl",
+    "inventory.jsonl",
+    "audit.json",
+    "llm_calls.jsonl"
+  ],
+  "atomic_fallback_max_relations": 24,
+  "build_diagnostics": {
+    "atomic_fallback_count": 3,
+    "atomic_fallbacks": [
+      {
+        "id": "4f6cff4614f4ee043df1",
+        "path": [
+          "Entity Relations",
+          "Biographical Relationships",
+          "Identifiers and Attributes"
+        ],
+        "relation_count": 12,
+        "relations": [
+          "rel:cause of death",
+          "rel:does not have part",
+          "rel:eye color",
+          "rel:family name",
+          "rel:given name",
+          "rel:hair color",
+          "rel:honorific prefix",
+          "rel:honorific suffix",
+          "rel:noble title",
+          "rel:properties for this type",
+          "rel:said to be the same as",
+          "rel:sex or gender"
+        ],
+        "role": "rel"
+      },
+      {
+        "id": "90bb123fa2b2dd83871f",
+        "path": [
+          "Attributes",
+          "Media and Content Metadata",
+          "Media and Content Types"
+        ],
+        "relation_count": 18,
+        "relations": [
+          "attr:HTML entity",
+          "attr:IPTC Newscode",
+          "attr:IRC channel",
+          "attr:ISBN-10",
+          "attr:ISBN-13",
+          "attr:ISSN",
+          "attr:ISWC",
+          "attr:MAME ROM name",
+          "attr:Nintendo GameID",
+          "attr:channel number",
+          "attr:last line",
+          "attr:media type",
+          "attr:page(s)",
+          "attr:production code",
+          "attr:schematic",
+          "attr:sectional view",
+          "attr:subtitle",
+          "attr:title"
+        ],
+        "role": "attr"
+      },
+      {
+        "id": "c3101c5f3baff711103a",
+        "path": [
+          "Fact Qualifiers",
+          "Academic and Educational Information"
+        ],
+        "relation_count": 14,
+        "relations": [
+          "qual:academic degree",
+          "qual:academic major",
+          "qual:composer",
+          "qual:conferred by",
+          "qual:doctoral advisor",
+          "qual:doctoral thesis",
+          "qual:draft pick number",
+          "qual:educated at",
+          "qual:nominee",
+          "qual:occupation",
+          "qual:performer",
+          "qual:rating",
+          "qual:religious order",
+          "qual:title"
+        ],
+        "role": "qual"
+      }
+    ],
+    "generic_label_repair_count": 1,
+    "generic_label_repairs": [
+      {
+        "category_id": "kqapro.qual.geographic-and-spatial-relations-3415d266.geographic-location-d4766be0.general-location-3ec45abe",
+        "new_label": "Specific Geographic Entity",
+        "old_label": "General Location"
+      }
+    ]
+  },
+  "catalog_version": "60509932440fdf10aa29eb70",
+  "inventory_count": 1269,
+  "inventory_fingerprint": "69804fa6dd5ad44b79056d929a41d3acb0d3cc80c3cb97759d44b3e62d906d4c",
+  "leaf_budget": 8,
+  "model": "Qwen3-8B",
+  "prompt_version": "kqapro_semantic_taxonomy_qwen_v5_value_examples",
+  "schema_version": "kqapro_relation_taxonomy_v1",
+  "source_path": "/workspace/tot/data/KQAPro/kb.json"
+}

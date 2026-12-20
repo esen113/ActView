@@ -1,0 +1,26 @@
+# Install the CUDA wheel for torch first (docs/installation.md).
+torch==2.8.0
+transformers==4.55.2
+peft==0.11.1
+accelerate==1.4.0
+huggingface-hub==0.34.4
+safetensors==0.4.5
+bitsandbytes==0.50.0
+tiktoken==0.7.0
+sentencepiece==0.2.0
+datasets==4.0.0
+pyarrow==16.1.0
+numpy==1.26.4
+pandas==2.2.2
+tqdm==4.66.4
+requests>=2.32.2,<3
+jsonlines==4.0.0
+networkx==3.2.1
+rdflib>=7.1,<8
+inflect==7.2.1
+sentence-transformers==2.7.0
+spacy==3.7.4
+faiss-cpu==1.8.0.post1
+langchain==0.1.16
+openai>=1.40,<2
+pytest>=8,<10

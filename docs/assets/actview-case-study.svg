@@ -1,0 +1,273 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="7in" height="4.25in" viewBox="0 0 1400 850"
+     role="img" aria-labelledby="figure-title figure-desc"
+     style="font-family:'Nimbus Sans',Arial,Helvetica,sans-serif; text-rendering:geometricPrecision">
+<title id="figure-title">Progressive relation expansion under a large backend relation space</title>
+<desc id="figure-desc">Three-panel comparison of a flat fixed relation view, progressive expansion of a relation tree, and exact execution over the complete backend result.</desc>
+<style>
+  .title { font-size: 34px; font-weight: 700; fill: #111111; }
+  .meta { font-size: 26px; fill: #111111; }
+  .panel-title {
+    font-family: "Nimbus Sans Narrow", "Arial Narrow", sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    fill: #073b9f;
+  }
+  .section-title { font-size: 29px; font-weight: 700; fill: #073b9f; }
+  .box-title { font-size: 27px; font-weight: 700; fill: #111111; }
+  .body { font-size: 26px; fill: #111111; }
+  .body-bold { font-size: 26px; font-weight: 700; fill: #111111; }
+  .body-italic { font-size: 26px; font-style: italic; fill: #3f3f3f; }
+  .green { fill: #08751e; }
+  .blue { fill: #073b9f; }
+  .red { fill: #a00000; }
+  .panel {
+    fill: #ffffff;
+    stroke: #0b45b8;
+    stroke-width: 2.4;
+    stroke-dasharray: 10 7;
+    rx: 16;
+  }
+  .blue-box {
+    fill: url(#blue-fill);
+    stroke: #0b45b8;
+    stroke-width: 2.8;
+    rx: 14;
+  }
+  .purple-box {
+    fill: url(#purple-fill);
+    stroke: #5b35b4;
+    stroke-width: 2.8;
+    rx: 14;
+  }
+  .orange-box {
+    fill: url(#orange-fill);
+    stroke: #ff7900;
+    stroke-width: 2.8;
+    rx: 14;
+  }
+  .green-box {
+    fill: url(#green-fill);
+    stroke: #08751e;
+    stroke-width: 2.8;
+    rx: 14;
+  }
+  .grey-box {
+    fill: url(#grey-fill);
+    stroke: #7f7f7f;
+    stroke-width: 2.6;
+    rx: 14;
+  }
+  .dashed-blue-box {
+    fill: #ffffff;
+    stroke: #0b45b8;
+    stroke-width: 2.8;
+    stroke-dasharray: 10 7;
+    rx: 14;
+  }
+  .dashed-green-box {
+    fill: url(#green-fill);
+    stroke: #08751e;
+    stroke-width: 2.8;
+    stroke-dasharray: 10 7;
+    rx: 14;
+  }
+  .arrow-black {
+    fill: none;
+    stroke: #111111;
+    stroke-width: 3;
+    marker-end: url(#arrow-black);
+  }
+  .arrow-purple {
+    fill: none;
+    stroke: #5b35b4;
+    stroke-width: 3;
+    marker-end: url(#arrow-purple);
+  }
+</style>
+
+  <defs>
+    <linearGradient id="blue-fill" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#eef4ff"/>
+    </linearGradient>
+    <linearGradient id="purple-fill" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#f4efff"/>
+    </linearGradient>
+    <linearGradient id="orange-fill" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#fff1e4"/>
+    </linearGradient>
+    <linearGradient id="green-fill" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#ecf8e9"/>
+    </linearGradient>
+    <linearGradient id="grey-fill" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#f2f2f2"/>
+    </linearGradient>
+    <marker id="arrow-black" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#111111"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#5b35b4"/>
+    </marker>
+  </defs>
+
+  <!-- Global title and question -->
+  <text x="24" y="38" class="title">Progressive relation expansion under a large backend relation space</text>
+  <text x="24" y="76" class="meta blue" font-weight="700">Question:</text>
+  <text x="150" y="76" class="meta"
+        font-family="Nimbus Sans Narrow, Arial Narrow, sans-serif">What county is home to Littleton and has CO<tspan baseline-shift="sub" font-size="26">2</tspan> commercial emissions of 0.089006319?</text>
+  <text x="1000" y="76" class="meta blue" font-weight="700">Answer:</text>
+  <text x="1130" y="76" class="meta">Jefferson County</text>
+
+  <!-- Panel titles -->
+  <text x="28" y="140" class="panel-title">(a) Flat fixed view hides the needed relation</text>
+  <text x="518" y="140" class="panel-title">(b) Progressive expansion of the relation tree</text>
+  <text x="998" y="116" class="panel-title">(c) Exact execution over</text>
+  <text x="1024" y="140" class="panel-title">the complete result</text>
+
+  <!-- Panel boundaries -->
+  <rect x="10" y="154" width="480" height="660" class="panel"/>
+  <rect x="500" y="154" width="480" height="660" class="panel"/>
+  <rect x="990" y="154" width="400" height="660" class="panel"/>
+
+  <!-- Panel A: backend graph state -->
+  <text x="38" y="180" class="section-title">Backend graph state</text>
+  <text x="38" y="210" class="body-italic">complete relation workload: up to 442</text>
+
+  <rect x="35" y="224" width="150" height="66" class="blue-box"/>
+  <text x="110" y="265" text-anchor="middle" class="box-title">Littleton</text>
+  <rect x="325" y="224" width="135" height="66" class="blue-box"/>
+  <text x="392.5" y="266" text-anchor="middle" class="box-title">S<tspan baseline-shift="sub" font-size="27">1</tspan></text>
+  <line x1="185" y1="257" x2="323" y2="257" class="arrow-black"/>
+  <text x="254" y="246" text-anchor="middle" class="body-italic"
+        font-family="Nimbus Sans Narrow, Arial Narrow, sans-serif">containedby</text>
+
+  <line x1="392.5" y1="290" x2="392.5" y2="310" class="arrow-black"/>
+  <rect x="315" y="310" width="150" height="82" class="dashed-blue-box"/>
+  <text x="390" y="344" text-anchor="middle" class="body-bold"
+        font-family="Nimbus Sans Narrow, Arial Narrow, sans-serif">5 candidate</text>
+  <text x="390" y="374" text-anchor="middle" class="body-bold">regions</text>
+
+  <circle cx="66" cy="348" r="18" fill="#ffffff" stroke="#08751e" stroke-width="2.8"/>
+  <path d="M 57 348 L 63 355 L 76 338" fill="none" stroke="#08751e"
+        stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="100" y="348" class="body-bold green"
+        font-family="Nimbus Sans Narrow, Arial Narrow, sans-serif">Retrieval succeeded</text>
+  <text x="100" y="378" class="body-italic green"
+        font-family="Nimbus Sans Narrow, Arial Narrow, sans-serif">candidates found</text>
+
+  <line x1="40" y1="416" x2="463" y2="416" stroke="#777777" stroke-width="2"
+        stroke-dasharray="8 6"/>
+  <rect x="105" y="399" width="306" height="30" fill="#ffffff"/>
+  <text x="258" y="422" text-anchor="middle" class="body-italic"
+        font-family="Nimbus Sans Narrow, Arial Narrow, sans-serif">flat serialization into prompt</text>
+
+  <rect x="32" y="438" width="438" height="166" class="blue-box"/>
+  <text x="251" y="474" text-anchor="middle" class="section-title">Flat relation list (fixed view)</text>
+  <text x="251" y="505" text-anchor="middle" class="body"
+        font-family="Nimbus Sans Narrow, Arial Narrow, sans-serif">up to 442 relations serialized at once</text>
+  <text x="251" y="536" text-anchor="middle" class="body"
+        font-family="Nimbus Sans Narrow, Arial Narrow, sans-serif">containedby&#160;&#160;&#160; population&#160;&#160;&#160; area&#160;&#160;&#160; ...</text>
+  <text x="251" y="567" text-anchor="middle" class="body"
+        font-family="Nimbus Sans Narrow, Arial Narrow, sans-serif">A fixed top-k prefix enters the prompt.</text>
+  <text x="251" y="596" text-anchor="middle" class="body-bold red"
+        font-family="Nimbus Sans Narrow, Arial Narrow, sans-serif">Target relation is truncated.</text>
+
+  <rect x="32" y="622" width="438" height="170" class="grey-box"/>
+  <text x="72" y="658" class="section-title" style="fill:#111111">Fixed View</text>
+  <text x="72" y="692" class="body-italic">No policy-controlled Expand</text>
+  <text x="72" y="727" class="body"
+        font-family="Nimbus Sans Narrow, Arial Narrow, sans-serif">Target predicate absent from prompt</text>
+  <text x="72" y="768" class="body-bold">Outcome: unfinished / empty</text>
+
+  <!-- Panel B: progressive relation expansion -->
+  <text x="535" y="184" class="section-title"
+        font-family="Nimbus Sans Narrow, Arial Narrow, sans-serif">Visible relation tree + model decisions</text>
+  <rect x="532" y="202" width="416" height="112" class="blue-box"/>
+  <text x="740" y="240" text-anchor="middle" class="section-title"
+        font-family="Nimbus Sans Narrow, Arial Narrow, sans-serif">Visible frontier before expansion</text>
+  <text x="740" y="272" text-anchor="middle" class="body"
+        font-family="Nimbus Sans Narrow, Arial Narrow, sans-serif">Location (106)&#160;&#160;&#160; Base (...)&#160;&#160;&#160; People (...)</text>
+  <text x="740" y="302" text-anchor="middle" class="body"
+        font-family="Nimbus Sans Narrow, Arial Narrow, sans-serif">Book (...)&#160;&#160;&#160; Education (...)&#160;&#160;&#160; Time (...)</text>
+
+  <line x1="740" y1="314" x2="740" y2="345" class="arrow-black"/>
+  <text x="765" y="340" class="body-italic"
+        font-family="Nimbus Sans Narrow, Arial Narrow, sans-serif">model selects branch</text>
+  <rect x="575" y="352" width="330" height="66" class="orange-box"/>
+  <text x="740" y="394" text-anchor="middle" class="box-title">Expand(S<tspan baseline-shift="sub" font-size="27">1</tspan>, Location)</text>
+
+  <line x1="740" y1="418" x2="740" y2="450" class="arrow-black"/>
+  <text x="765" y="446" class="body-italic"
+        font-family="Nimbus Sans Narrow, Arial Narrow, sans-serif">opens one branch</text>
+  <rect x="532" y="458" width="416" height="182" class="green-box"/>
+  <text x="740" y="494" text-anchor="middle" class="section-title green"
+        font-family="Nimbus Sans Narrow, Arial Narrow, sans-serif">Visible frontier after expansion</text>
+  <text x="570" y="527" class="body">106 Location relations become</text>
+  <text x="570" y="558" class="body">visible, e.g.,</text>
+  <text x="570" y="591" class="body">location.statistical_region.</text>
+  <rect x="553" y="600" width="374" height="32" rx="10" fill="#dff2d8"/>
+  <text x="580" y="625" class="body-bold green"
+        font-family="Nimbus Sans Narrow, Arial Narrow, sans-serif">co2_emissions_commercial</text>
+
+  <rect x="546" y="654" width="388" height="150" class="dashed-blue-box"/>
+  <text x="740" y="685" text-anchor="middle" class="section-title"
+        font-family="Nimbus Sans Narrow, Arial Narrow, sans-serif">Fixed Freebase relation catalog</text>
+  <text x="740" y="716" text-anchor="middle" class="body">constructed once and shared</text>
+  <text x="740" y="746" text-anchor="middle" class="body">by all questions</text>
+  <text x="740" y="774" text-anchor="middle" class="body-italic">independent of the question</text>
+  <text x="740" y="794" text-anchor="middle" class="body-italic">and gold query</text>
+
+  <!-- Panel C: exact execution -->
+  <text x="1026" y="184" class="section-title">Backend execution</text>
+  <rect x="1008" y="215" width="170" height="76" class="purple-box"/>
+  <text x="1093" y="261" text-anchor="middle" class="body-bold"
+        font-family="Nimbus Sans Narrow, Arial Narrow, sans-serif">S₁: 5 regions</text>
+
+  <rect x="1200" y="204" width="170" height="106" class="purple-box"/>
+  <text x="1285" y="238" text-anchor="middle" class="box-title">ForwardHop</text>
+  <text x="1285" y="272" text-anchor="middle" class="body"
+        font-family="Nimbus Sans Narrow, Arial Narrow, sans-serif">co2_emissions_</text>
+  <text x="1285" y="300" text-anchor="middle" class="body"
+        font-family="Nimbus Sans Narrow, Arial Narrow, sans-serif">commercial</text>
+  <line x1="1178" y1="253" x2="1198" y2="253" class="arrow-purple"/>
+
+  <rect x="1190" y="337" width="180" height="78" class="purple-box"/>
+  <text x="1280" y="384" text-anchor="middle" class="body"
+        font-family="Nimbus Sans Narrow, Arial Narrow, sans-serif">3 emission records</text>
+  <line x1="1285" y1="310" x2="1285" y2="335" class="arrow-black"/>
+
+  <rect x="1008" y="337" width="155" height="78" class="purple-box"/>
+  <text x="1085.5" y="370" text-anchor="middle" class="box-title">Filter</text>
+  <text x="1085.5" y="402" text-anchor="middle" class="body"
+        font-family="Nimbus Sans Narrow, Arial Narrow, sans-serif">0.089006319</text>
+  <line x1="1190" y1="376" x2="1165" y2="376" class="arrow-purple"/>
+
+  <rect x="1100" y="454" width="188" height="76" class="purple-box"/>
+  <text x="1194" y="500" text-anchor="middle" class="box-title">ReverseHop</text>
+  <line x1="1280" y1="415" x2="1217" y2="452" class="arrow-black"/>
+
+  <rect x="1084" y="558" width="220" height="78" class="green-box"/>
+  <text x="1194" y="606" text-anchor="middle" class="box-title"
+        font-family="Nimbus Sans Narrow, Arial Narrow, sans-serif">Jefferson County</text>
+  <line x1="1194" y1="530" x2="1194" y2="556" class="arrow-black"/>
+
+  <rect x="1012" y="654" width="356" height="150" class="dashed-green-box"/>
+  <text x="1040" y="687" class="section-title green">Exact execution</text>
+  <text x="1040" y="718" class="body">all operations use the</text>
+  <text x="1040" y="748" class="body">complete result S<tspan baseline-shift="sub" font-size="26">1</tspan></text>
+  <text x="1040" y="776" class="body-italic">the prompt preview never</text>
+  <text x="1040" y="796" class="body-italic">defines execution</text>
+
+  <!-- Shared note -->
+  <text x="24" y="832" class="body-italic" fill="#555555"
+        font-family="Nimbus Sans Narrow, Arial Narrow, sans-serif">
+    The underlying KG remains a graph; the schema tree is only an index over relations available from the current backend result.
+  </text>
+</svg>

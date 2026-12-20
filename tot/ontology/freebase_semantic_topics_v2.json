@@ -1,0 +1,63 @@
+{
+  "format": "schema_semantic_topic_book_v1",
+  "description": "Schema-only semantic topic seeds for offline proposals, not reviewed assignments or runtime navigation. Descriptions contain concepts, not observed graph values.",
+  "ontology_context": {
+    "ignored_namespace_components": ["schema", "schemastaging", "default_domain"],
+    "ignored_parent_ids": ["common.topic", "type.object"],
+    "ignored_parent_namespaces": ["base.type_ontology"],
+    "max_parent_examples": 4,
+    "namespace_topic_labels": ["topic"],
+    "max_namespace_examples": 8
+  },
+  "text_field_weights": {"identity_text": 0.75, "text": 0.25},
+  "groups": [
+    {"key": "places", "label": "Places, geography and built environments", "children": [
+      {"key": "territories", "label": "Countries and administrative territories", "description": "Countries, states, provinces, counties, political boundaries, administrative divisions, population and regional statistics."},
+      {"key": "settlements", "label": "Cities, towns and neighborhoods", "description": "Cities, towns, villages, settlements, neighborhoods, addresses, urban districts and communities."},
+      {"key": "land-water", "label": "Landforms, rivers and bodies of water", "description": "Mountains, islands, rivers, lakes, seas, oceans, valleys, watersheds and geographical features."},
+      {"key": "buildings", "label": "Architecture, buildings and historic sites", "description": "Architecture, buildings, monuments, houses, landmarks, archaeological sites, rooms, construction styles and facilities."},
+      {"key": "transport-sites", "label": "Transport routes and infrastructure", "description": "Roads, highways, streets, bridges, tunnels, railways, railway stations, airports, seaports and transport routes."},
+      {"key": "environments", "label": "Habitats, parks and environmental regions", "description": "Forests, habitats, ecosystems, parks, protected areas, natural reserves, biomes and environmental conservation."}
+    ]},
+    {"key": "society", "label": "People, society and institutions", "children": [
+      {"key": "people", "label": "People, families and personal identities", "description": "People, biography, birth and death, family, marriage, ancestors, relatives, nationality, ethnicity and personal identity."},
+      {"key": "government-law", "label": "Government, politics and law", "description": "Government, politicians, public offices, elections, political parties, laws, courts, judges, crime and legal administration."},
+      {"key": "organizations", "label": "Organizations, professions and social groups", "description": "Organizations, nonprofit associations, membership, occupations, professions, charities, social groups and institutions."},
+      {"key": "education", "label": "Education, schools and qualifications", "description": "Education, schools, universities, students, teachers, academic disciplines, degrees, qualifications and educational institutions."},
+      {"key": "beliefs", "label": "Religion, philosophy and beliefs", "description": "Religions, philosophy, churches, spiritual traditions, religious organizations, theology, beliefs, saints and religious practices."},
+      {"key": "history-military", "label": "History, armed forces and conflicts", "description": "Historical events, civilizations, empires, military forces, military units, wars, battles, armed conflicts and soldiers."}
+    ]},
+    {"key": "culture", "label": "Arts, media and language", "children": [
+      {"key": "screen", "label": "Film, television and broadcasting", "description": "Films, movies, television programs, episodes, actors, directors, screenplays, producers, broadcast stations, radio and news media."},
+      {"key": "music", "label": "Music, recordings and instruments", "description": "Music, songs, recordings, albums, musicians, bands, composers, musical instruments, concerts and musical genres."},
+      {"key": "literature", "label": "Books, writing and publishing", "description": "Books, authors, writers, poems, literature, publications, editions, newspapers, journals, libraries and publishing."},
+      {"key": "arts", "label": "Visual arts, theater and performance", "description": "Art, painting, sculpture, photography, artists, design, theater, drama, dance, performing arts and art exhibitions."},
+      {"key": "language", "label": "Languages, names and written expression", "description": "Languages, linguistics, words, names, pronunciation, scripts, grammar, singular and plural noun forms, spelling, translations, terminology and naming conventions."},
+      {"key": "fiction", "label": "Fictional worlds, characters and mythology", "description": "Fictional characters, fictional universes, imaginary locations, narrative settings, comic book characters, mythology and legendary beings."}
+    ]},
+    {"key": "science", "label": "Science, living systems and health", "children": [
+      {"key": "biology", "label": "Organisms, anatomy and biological processes", "description": "Biology, animals, plants, species, organism classification, fish, dog breeds, taxonomy, anatomy, cells, genetics, proteins and biological processes."},
+      {"key": "medicine", "label": "Medicine, diseases and clinical care", "description": "Medicine, health, diseases, symptoms, drugs, medical treatments, doctors, dentists, hospitals, counseling, clinical care and medical specialties."},
+      {"key": "chemistry", "label": "Chemistry, substances and materials", "description": "Chemistry, chemicals, molecules, elements, compounds, chemical reactions, materials, minerals and chemical properties."},
+      {"key": "physics-space", "label": "Physics, astronomy and space", "description": "Physics, astronomy, stars, planets, galaxies, space, orbits, radiation, energy, particles, forces and physical phenomena."},
+      {"key": "math-measurement", "label": "Mathematics, measurement and quantities", "description": "Mathematics, geometry, numbers, equations, statistics, measurement units, dimensions, numerical quantities and scientific scales."},
+      {"key": "earth-climate", "label": "Earth science, climate and natural hazards", "description": "Geology, weather, climate, meteorology, earthquakes, volcanoes, natural disasters, environmental science and Earth processes."}
+    ]},
+    {"key": "technology", "label": "Technology, business and information systems", "children": [
+      {"key": "computing", "label": "Computing, software and communications", "description": "Computers, software, hardware, programming, operating systems, internet, websites, web hosting, telecommunications and digital services."},
+      {"key": "vehicles", "label": "Vehicles, aviation and transport services", "description": "Cars, automobiles, motorcycles, aircraft, aviation, ships, trains, engines, airlines, freight, vehicle dealerships and transport services."},
+      {"key": "engineering", "label": "Engineering, machinery and manufactured products", "description": "Engineering, machines, industrial equipment, tools, mechanical parts, electrical devices, manufacturing, inventions and energy technology."},
+      {"key": "commerce", "label": "Businesses, industries and commercial services", "description": "Business, companies, industries, employment, products, brands, retail shops, advertising, sales, professional services and commercial establishments."},
+      {"key": "finance", "label": "Finance, money and economic assets", "description": "Finance, banking, currency, investments, securities, stock exchanges, accounting, insurance, economic indicators and financial assets."},
+      {"key": "schema", "label": "Knowledge representation, identifiers and data records", "description": "Ontology, schema, types, properties, relations, entities, identifiers, keys, databases, data records, metadata, data sources and knowledge representation."}
+    ]},
+    {"key": "activities", "label": "Sports, events and everyday activities", "children": [
+      {"key": "sports", "label": "Sports, athletes, teams and competitions", "description": "Sports, athletes, players, teams, coaches, leagues, seasons, matches, scores, football, basketball, baseball, cricket, racing and athletics."},
+      {"key": "events", "label": "Awards, ceremonies, festivals and contests", "description": "Awards, prizes, honors, nominations, ceremonies, festivals, conferences, contests, competitions and organized events."},
+      {"key": "games", "label": "Games, recreation and hobbies", "description": "Games, video games, board games, collectible trading cards, magic cards, puzzles, gaming platforms, recreation, hobbies and collecting."},
+      {"key": "food", "label": "Food, beverages, cooking and nutrition", "description": "Food, beverages, drinks, beer, wine, cuisines, cooking, recipes, ingredients, nutrition, agriculture and restaurants."},
+      {"key": "travel", "label": "Travel, tourism and hospitality", "description": "Travel, tourism, tourist attractions, hotels, accommodation, resorts, lodging, vacations, hospitality and visitor services."},
+      {"key": "lifestyle", "label": "Clothing, personal care and domestic activities", "description": "Clothing, fashion, textiles, cosmetics, personal care, hairdressing, fitness, domestic activities, household services and daily life."}
+    ]}
+  ]
+}
